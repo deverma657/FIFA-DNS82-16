@@ -6,206 +6,128 @@
 <title>FIFA World Cup 2026 – Round of 16</title>
 <style>
 :root {
-  --gold: #C9A84C; --gold-light: #F0D080;
-  --dark: #0A0E1A; --panel: #111827; --panel2: #1a2235; --border: #2a3a55;
-  --win: #1a3a2a; --win-border: #2ecc71;
-  --white: #f0f4ff; --red: #e74c3c;
-  --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --gold:#C9A84C; --gold-light:#F0D080;
+  --dark:#0A0E1A; --panel:#111827; --panel2:#1a2235; --border:#2a3a55;
+  --win:#1a3a2a; --win-border:#2ecc71;
+  --white:#f0f4ff; --red:#e74c3c; --orange:#e67e22;
+  --font:'Segoe UI',system-ui,-apple-system,sans-serif;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { background: var(--dark); font-family: var(--font); color: var(--white); min-height: 100vh; overflow-x: hidden; }
-
-/* ── HEADER ── */
-header {
-  background: linear-gradient(135deg,#0A0E1A,#0d1a2e);
-  border-bottom: 2px solid var(--gold);
-  padding: 12px 16px 8px; text-align: center;
-  position: sticky; top: 0; z-index: 200;
-}
-header h1 { font-size: 14px; font-weight: 800; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; }
-header p  { font-size: 10px; color: #8899bb; margin-top: 2px; letter-spacing: 1px; }
-.trophy-line { display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:4px; }
-.trophy-line span { font-size:20px; }
-.admin-btn {
-  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
-  background: none; border: 1px solid var(--border); color: #6b7fa0;
-  font-size: 16px; cursor: pointer; border-radius: 6px; padding: 4px 8px;
-  transition: all .2s;
-}
-.admin-btn:hover { border-color: var(--gold); color: var(--gold); }
-
-/* ── TABS ── */
-.tabs { display:flex; background:var(--panel); border-bottom:1px solid var(--border); overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
-.tabs::-webkit-scrollbar { display:none; }
-.tab { flex:0 0 auto; padding:10px 14px; font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:#6b7fa0; cursor:pointer; border-bottom:2px solid transparent; white-space:nowrap; transition:all .2s; }
-.tab.active { color:var(--gold); border-bottom-color:var(--gold); }
-.tab:hover { color:var(--gold-light); }
-
-/* ── VIEWS ── */
-.view { display:none; padding:12px 10px; }
-.view.active { display:block; }
-.stage-label { font-size:9px; font-weight:700; letter-spacing:2px; color:var(--gold); text-transform:uppercase; text-align:center; margin-bottom:8px; padding:4px; border-top:1px solid var(--border); }
-
-/* ── MATCH CARDS ── */
-.matches-grid { display:grid; gap:8px; }
-.match-card { background:var(--panel); border:1px solid var(--border); border-radius:8px; overflow:hidden; transition:border-color .2s; }
-.match-card:hover { border-color:var(--gold); }
-.match-header { background:var(--panel2); padding:5px 10px; display:flex; justify-content:space-between; align-items:center; font-size:9px; letter-spacing:1px; color:#6b7fa0; text-transform:uppercase; }
-.match-header .venue { font-weight:600; color:#8899bb; }
-.match-header .date  { color:var(--gold); font-weight:700; }
-.match-body { padding:8px 10px; display:flex; align-items:center; gap:6px; }
-.team { flex:1; display:flex; align-items:center; gap:6px; padding:6px 8px; border-radius:6px; background:#1a2235; border:1px solid var(--border); min-width:0; transition:all .3s; }
-.team.winner { background:var(--win); border-color:var(--win-border); }
-.team.loser  { opacity:.45; }
-.team .flag  { font-size:18px; flex-shrink:0; }
-.team .code  { font-size:12px; font-weight:800; letter-spacing:1px; flex-shrink:0; }
-.team .tname { font-size:9px; color:#8899bb; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.team .score { font-size:18px; font-weight:900; color:var(--gold); margin-left:auto; flex-shrink:0; }
-.team.winner .score { color:var(--win-border); }
-.vs-badge { font-size:9px; font-weight:900; color:#4a5a7a; letter-spacing:1px; flex-shrink:0; }
-.match-status { text-align:center; padding:4px; font-size:9px; font-weight:700; letter-spacing:1px; text-transform:uppercase; }
-.status-live { color:var(--red); animation:pulse 1.2s ease-in-out infinite; }
-.status-final { color:var(--win-border); }
-.status-upcoming { color:#6b7fa0; }
-@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
-.advances { text-align:center; padding:3px 6px 5px; font-size:9px; color:#4a5a7a; }
-
-/* ── LATER STAGE CARDS ── */
-.later-stage .match-card { border-style:dashed; opacity:.85; }
-
-/* ── PROPAGATION SLOTS ── */
-.prop-team { display:flex; align-items:center; gap:6px; }
-.prop-flag { font-size:16px; }
-.prop-code { font-size:11px; font-weight:800; }
-
-/* ── TABLE ── */
-.bracket-table { width:100%; border-collapse:collapse; font-size:11px; }
-.bracket-table th { background:var(--panel2); color:var(--gold); padding:8px 6px; text-align:left; font-size:9px; letter-spacing:1px; text-transform:uppercase; border-bottom:1px solid var(--border); }
-.bracket-table td { padding:7px 6px; border-bottom:1px solid var(--border); vertical-align:middle; }
-.bracket-table tr:hover td { background:var(--panel2); }
-.tc { display:flex; align-items:center; gap:4px; }
-.tc .f { font-size:14px; }
-.sc { font-weight:800; font-size:13px; color:var(--gold); text-align:center; }
-
-/* ── PATH ── */
-.path-grid { display:grid; gap:12px; }
-.path-card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:12px; }
-.path-card h3 { font-size:10px; letter-spacing:2px; color:var(--gold); text-transform:uppercase; margin-bottom:8px; padding-bottom:6px; border-bottom:1px solid var(--border); }
-.path-step { display:flex; align-items:center; gap:8px; padding:5px 0; font-size:11px; color:#8899bb; }
-.round-badge { font-size:8px; font-weight:700; color:var(--dark); background:var(--gold); padding:2px 5px; border-radius:3px; white-space:nowrap; flex-shrink:0; }
-.path-step .mi { flex:1; }
-.path-step .mi strong { color:var(--white); font-size:12px; }
-.path-step .arr { color:var(--gold); font-size:14px; }
-
-/* ── LEGEND ── */
-.legend { display:flex; gap:12px; justify-content:center; padding:7px; font-size:9px; color:#6b7fa0; flex-wrap:wrap; }
-.legend-item { display:flex; align-items:center; gap:4px; }
-.ldot { width:8px; height:8px; border-radius:50%; }
-.d-win { background:var(--win-border); } .d-live { background:var(--red); } .d-tbd { background:#4a5a7a; }
-
-/* ── ADMIN OVERLAY ── */
-#admin-overlay {
-  display:none; position:fixed; inset:0; z-index:999;
-  background:rgba(0,0,0,.85); backdrop-filter:blur(4px);
-  overflow-y:auto; -webkit-overflow-scrolling:touch;
-}
-#admin-overlay.open { display:block; }
-#admin-panel {
-  background:var(--panel); max-width:480px; margin:20px auto;
-  border:1px solid var(--gold); border-radius:12px; overflow:hidden;
-}
-.ap-header {
-  background:linear-gradient(135deg,#1a1200,#2a2000);
-  padding:14px 16px; display:flex; justify-content:space-between; align-items:center;
-  border-bottom:2px solid var(--gold);
-}
-.ap-header h2 { font-size:13px; font-weight:800; letter-spacing:2px; color:var(--gold); text-transform:uppercase; }
-.ap-close { background:none; border:none; color:#8899bb; font-size:20px; cursor:pointer; line-height:1; padding:0 4px; }
-.ap-close:hover { color:var(--gold); }
-
-/* lock screen */
-#lock-screen { padding:24px 20px; text-align:center; }
-#lock-screen h3 { font-size:12px; letter-spacing:2px; color:var(--gold); text-transform:uppercase; margin-bottom:16px; }
-.pin-dots { display:flex; justify-content:center; gap:10px; margin-bottom:20px; }
-.pin-dot { width:14px; height:14px; border-radius:50%; border:2px solid var(--border); background:transparent; transition:all .2s; }
-.pin-dot.filled { background:var(--gold); border-color:var(--gold); }
-.pin-dot.error  { background:var(--red); border-color:var(--red); }
-.pin-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; max-width:220px; margin:0 auto; }
-.pin-btn {
-  background:var(--panel2); border:1px solid var(--border); color:var(--white);
-  font-size:18px; font-weight:700; padding:14px; border-radius:8px;
-  cursor:pointer; transition:all .2s;
-}
-.pin-btn:hover { background:var(--border); border-color:var(--gold); }
-.pin-btn:active { transform:scale(.95); }
-.pin-hint { font-size:10px; color:#4a5a7a; margin-top:12px; }
-
-/* admin match rows */
-#admin-matches { padding:12px; }
-.ap-section { font-size:9px; letter-spacing:2px; color:var(--gold); text-transform:uppercase; padding:8px 0 4px; border-top:1px solid var(--border); margin-top:8px; }
-.ap-section:first-child { border-top:none; margin-top:0; }
-.ap-row {
-  background:var(--panel2); border:1px solid var(--border); border-radius:8px;
-  padding:10px 12px; margin-bottom:8px;
-}
-.ap-row-title { font-size:10px; color:var(--gold); font-weight:700; margin-bottom:8px; }
-.ap-teams { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
-.ap-team-btn {
-  flex:1; background:var(--panel); border:2px solid var(--border); color:var(--white);
-  padding:8px 6px; border-radius:6px; font-size:11px; font-weight:700;
-  cursor:pointer; text-align:center; transition:all .2s;
-}
-.ap-team-btn:hover { border-color:var(--gold-light); }
-.ap-team-btn.selected { background:var(--win); border-color:var(--win-border); color:var(--win-border); }
-.ap-vs { font-size:10px; color:#4a5a7a; font-weight:700; flex-shrink:0; }
-.ap-scores { display:flex; align-items:center; gap:6px; margin-bottom:8px; }
-.ap-scores label { font-size:9px; color:#8899bb; white-space:nowrap; }
-.score-input {
-  width:50px; background:var(--panel); border:1px solid var(--border);
-  color:var(--white); font-size:16px; font-weight:800; text-align:center;
-  padding:6px; border-radius:6px; -webkit-appearance:none;
-}
-.score-input:focus { outline:none; border-color:var(--gold); }
-.ap-scores .dash { color:#4a5a7a; font-weight:900; }
-.ap-status-row { display:flex; gap:6px; }
-.status-btn {
-  flex:1; padding:6px; border-radius:5px; font-size:9px; font-weight:700;
-  letter-spacing:1px; text-transform:uppercase; cursor:pointer;
-  border:1px solid var(--border); background:var(--panel); color:#6b7fa0;
-  transition:all .2s;
-}
-.status-btn.sel-upcoming { background:#1a2235; border-color:#4a5a7a; color:#8899bb; }
-.status-btn.sel-live     { background:#3a0a0a; border-color:var(--red); color:var(--red); }
-.status-btn.sel-final    { background:var(--win); border-color:var(--win-border); color:var(--win-border); }
-.ap-footer { padding:12px 16px; border-top:1px solid var(--border); display:flex; gap:8px; }
-.btn-save {
-  flex:1; background:var(--gold); color:var(--dark); font-size:13px; font-weight:800;
-  padding:12px; border:none; border-radius:8px; cursor:pointer; letter-spacing:1px;
-  text-transform:uppercase; transition:all .2s;
-}
-.btn-save:hover { background:var(--gold-light); }
-.btn-reset {
-  background:none; border:1px solid #3a4a6a; color:#6b7fa0;
-  font-size:11px; padding:12px 14px; border-radius:8px; cursor:pointer;
-  transition:all .2s;
-}
-.btn-reset:hover { border-color:var(--red); color:var(--red); }
-.save-toast {
-  position:fixed; bottom:24px; left:50%; transform:translateX(-50%);
-  background:var(--win-border); color:var(--dark); font-size:12px; font-weight:800;
-  padding:10px 20px; border-radius:20px; z-index:9999;
-  opacity:0; transition:opacity .3s; pointer-events:none; white-space:nowrap;
-}
-.save-toast.show { opacity:1; }
-
-/* ── FINAL CHAMPION CARD ── */
-#champion-card { text-align:center; margin-top:24px; padding:20px; background:linear-gradient(135deg,#0a0e1a,#1a1200); border:1px solid var(--gold); border-radius:12px; }
-#champion-name { font-size:24px; font-weight:900; letter-spacing:4px; color:#4a5a7a; }
-
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--dark);font-family:var(--font);color:var(--white);min-height:100vh;overflow-x:hidden;}
+header{background:linear-gradient(135deg,#0A0E1A,#0d1a2e);border-bottom:2px solid var(--gold);padding:12px 16px 8px;text-align:center;position:sticky;top:0;z-index:200;}
+header h1{font-size:14px;font-weight:800;letter-spacing:2px;color:var(--gold);text-transform:uppercase;}
+header p{font-size:10px;color:#8899bb;margin-top:2px;letter-spacing:1px;}
+.trophy-line{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:4px;}
+.trophy-line span{font-size:20px;}
+.admin-btn{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:1px solid var(--border);color:#6b7fa0;font-size:16px;cursor:pointer;border-radius:6px;padding:4px 8px;transition:all .2s;}
+.admin-btn:hover{border-color:var(--gold);color:var(--gold);}
+.tabs{display:flex;background:var(--panel);border-bottom:1px solid var(--border);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{flex:0 0 auto;padding:10px 14px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#6b7fa0;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s;}
+.tab.active{color:var(--gold);border-bottom-color:var(--gold);}
+.tab:hover{color:var(--gold-light);}
+.view{display:none;padding:12px 10px;}
+.view.active{display:block;}
+.stage-label{font-size:9px;font-weight:700;letter-spacing:2px;color:var(--gold);text-transform:uppercase;text-align:center;margin-bottom:8px;padding:4px;border-top:1px solid var(--border);}
+.matches-grid{display:grid;gap:8px;}
+.match-card{background:var(--panel);border:1px solid var(--border);border-radius:8px;overflow:hidden;transition:border-color .2s;}
+.match-card:hover{border-color:var(--gold);}
+.match-header{background:var(--panel2);padding:5px 10px;display:flex;justify-content:space-between;align-items:center;font-size:9px;letter-spacing:1px;color:#6b7fa0;text-transform:uppercase;}
+.match-header .venue{font-weight:600;color:#8899bb;}
+.match-header .mdate{color:var(--gold);font-weight:700;}
+.match-body{padding:8px 10px;display:flex;align-items:center;gap:6px;}
+.team{flex:1;display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:6px;background:#1a2235;border:1px solid var(--border);min-width:0;transition:all .3s;}
+.team.winner{background:var(--win);border-color:var(--win-border);}
+.team.loser{opacity:.4;}
+.team .flag{font-size:18px;flex-shrink:0;}
+.team .code{font-size:12px;font-weight:800;letter-spacing:1px;flex-shrink:0;}
+.team .tname{font-size:9px;color:#8899bb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.team .score{font-size:18px;font-weight:900;color:var(--gold);margin-left:auto;flex-shrink:0;}
+.team.winner .score{color:var(--win-border);}
+.vs-badge{font-size:9px;font-weight:900;color:#4a5a7a;letter-spacing:1px;flex-shrink:0;}
+.match-status{text-align:center;padding:4px;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+.status-live{color:var(--red);animation:pulse 1.2s ease-in-out infinite;}
+.status-final{color:var(--win-border);}
+.status-upcoming{color:#6b7fa0;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.advances{text-align:center;padding:3px 6px 5px;font-size:9px;color:#4a5a7a;}
+.pb{display:inline-block;font-size:8px;font-weight:700;padding:1px 5px;border-radius:3px;margin-top:2px;letter-spacing:.5px;}
+.pb-conf{background:#1a3a2a;color:var(--win-border);border:1px solid var(--win-border);}
+.pb-live{background:#3a0a0a;color:var(--red);border:1px solid var(--red);}
+.legend{display:flex;gap:10px;justify-content:center;padding:7px;font-size:9px;color:#6b7fa0;flex-wrap:wrap;}
+.legend-item{display:flex;align-items:center;gap:4px;}
+.ldot{width:8px;height:8px;border-radius:50%;}
+.d-win{background:var(--win-border);} .d-live{background:var(--red);} .d-tbd{background:#4a5a7a;}
+/* TABLE */
+.bracket-table{width:100%;border-collapse:collapse;font-size:11px;}
+.bracket-table th{background:var(--panel2);color:var(--gold);padding:8px 6px;text-align:left;font-size:9px;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid var(--border);}
+.bracket-table td{padding:7px 6px;border-bottom:1px solid var(--border);vertical-align:middle;}
+.bracket-table tr:hover td{background:var(--panel2);}
+.tc{display:flex;align-items:center;gap:4px;}.tc .f{font-size:14px;}
+.sc{font-weight:800;font-size:13px;color:var(--gold);text-align:center;}
+/* PATH */
+.path-grid{display:grid;gap:12px;}
+.path-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px;}
+.path-card h3{font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border);}
+.path-step{display:flex;align-items:flex-start;gap:8px;padding:5px 0;font-size:11px;color:#8899bb;}
+.rbadge{font-size:8px;font-weight:700;color:var(--dark);background:var(--gold);padding:2px 5px;border-radius:3px;white-space:nowrap;flex-shrink:0;margin-top:2px;}
+.path-step .mi{flex:1;line-height:1.5;}
+.path-step .mi strong{color:var(--white);font-size:12px;}
+.path-step .mi .ps{font-size:9px;}
+.ps.conf{color:var(--win-border);} .ps.live{color:var(--red);} .ps.pend{color:#8899bb;}
+.path-step .arr{color:var(--gold);font-size:14px;flex-shrink:0;margin-top:2px;}
+/* ADMIN */
+#admin-overlay{display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.85);backdrop-filter:blur(4px);overflow-y:auto;-webkit-overflow-scrolling:touch;}
+#admin-overlay.open{display:block;}
+#admin-panel{background:var(--panel);max-width:480px;margin:20px auto;border:1px solid var(--gold);border-radius:12px;overflow:hidden;}
+.ap-header{background:linear-gradient(135deg,#1a1200,#2a2000);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--gold);}
+.ap-header h2{font-size:13px;font-weight:800;letter-spacing:2px;color:var(--gold);text-transform:uppercase;}
+.ap-close{background:none;border:none;color:#8899bb;font-size:20px;cursor:pointer;line-height:1;padding:0 4px;}
+.ap-close:hover{color:var(--gold);}
+#lock-screen{padding:24px 20px;text-align:center;}
+#lock-screen h3{font-size:12px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:16px;}
+.pin-dots{display:flex;justify-content:center;gap:10px;margin-bottom:20px;}
+.pin-dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--border);background:transparent;transition:all .2s;}
+.pin-dot.filled{background:var(--gold);border-color:var(--gold);}
+.pin-dot.error{background:var(--red);border-color:var(--red);}
+.pin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:220px;margin:0 auto;}
+.pin-btn{background:var(--panel2);border:1px solid var(--border);color:var(--white);font-size:18px;font-weight:700;padding:14px;border-radius:8px;cursor:pointer;transition:all .2s;}
+.pin-btn:hover{background:var(--border);border-color:var(--gold);}
+.pin-btn:active{transform:scale(.95);}
+.pin-hint{font-size:10px;color:#4a5a7a;margin-top:12px;}
+#admin-matches{padding:12px;}
+.ap-section{font-size:9px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;padding:8px 0 4px;border-top:1px solid var(--border);margin-top:8px;}
+.ap-section:first-child{border-top:none;margin-top:0;}
+.ap-row{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:8px;}
+.ap-row-title{font-size:10px;color:var(--gold);font-weight:700;margin-bottom:8px;}
+.ap-teams{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.ap-team-btn{flex:1;background:var(--panel);border:2px solid var(--border);color:var(--white);padding:8px 6px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;text-align:center;transition:all .2s;}
+.ap-team-btn:hover{border-color:var(--gold-light);}
+.ap-team-btn.selected{background:var(--win);border-color:var(--win-border);color:var(--win-border);}
+.ap-vs{font-size:10px;color:#4a5a7a;font-weight:700;flex-shrink:0;}
+.ap-scores{display:flex;align-items:center;gap:6px;margin-bottom:8px;}
+.ap-scores label{font-size:9px;color:#8899bb;white-space:nowrap;}
+.score-input{width:50px;background:var(--panel);border:1px solid var(--border);color:var(--white);font-size:16px;font-weight:800;text-align:center;padding:6px;border-radius:6px;-webkit-appearance:none;}
+.score-input:focus{outline:none;border-color:var(--gold);}
+.ap-scores .dash{color:#4a5a7a;font-weight:900;}
+.ap-status-row{display:flex;gap:6px;}
+.status-btn{flex:1;padding:6px;border-radius:5px;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border:1px solid var(--border);background:var(--panel);color:#6b7fa0;transition:all .2s;}
+.status-btn.sel-upcoming{background:#1a2235;border-color:#4a5a7a;color:#8899bb;}
+.status-btn.sel-live{background:#3a0a0a;border-color:var(--red);color:var(--red);}
+.status-btn.sel-final{background:var(--win);border-color:var(--win-border);color:var(--win-border);}
+.ap-footer{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px;}
+.btn-save{flex:1;background:var(--gold);color:var(--dark);font-size:13px;font-weight:800;padding:12px;border:none;border-radius:8px;cursor:pointer;letter-spacing:1px;text-transform:uppercase;transition:all .2s;}
+.btn-save:hover{background:var(--gold-light);}
+.btn-reset{background:none;border:1px solid #3a4a6a;color:#6b7fa0;font-size:11px;padding:12px 14px;border-radius:8px;cursor:pointer;transition:all .2s;}
+.btn-reset:hover{border-color:var(--red);color:var(--red);}
+.save-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--win-border);color:var(--dark);font-size:12px;font-weight:800;padding:10px 20px;border-radius:20px;z-index:9999;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;}
+.save-toast.show{opacity:1;}
+#champion-card{text-align:center;margin-top:24px;padding:20px;background:linear-gradient(135deg,#0a0e1a,#1a1200);border:1px solid var(--gold);border-radius:12px;}
+#champion-name{font-size:24px;font-weight:900;letter-spacing:4px;color:#4a5a7a;}
 @media(min-width:600px){
-  .matches-grid { grid-template-columns:1fr 1fr; }
-  .view { padding:16px; max-width:900px; margin:0 auto; }
-  #admin-panel { margin:40px auto; }
+  .matches-grid{grid-template-columns:1fr 1fr;}
+  .view{padding:16px;max-width:900px;margin:0 auto;}
+  #admin-panel{margin:40px auto;}
 }
 </style>
 </head>
@@ -213,221 +135,282 @@ header p  { font-size: 10px; color: #8899bb; margin-top: 2px; letter-spacing: 1p
 
 <header style="position:relative">
   <div class="trophy-line"><span>🏆</span><h1>FIFA World Cup 2026™</h1><span>🏆</span></div>
-  <p>FIFA-DNS82_16 · Live Bracket · Updated after each match</p>
-  <button class="admin-btn" onclick="openAdmin()" title="Admin update">⚙️</button>
+  <p>FIFA-DNS82_16 · Round of 16 · Live Bracket · Updated 6 Jul 2026</p>
+  <button class="admin-btn" onclick="openAdmin()" title="Admin">⚙️</button>
 </header>
 
-<div class="tabs" id="tabs">
+<div class="tabs">
   <div class="tab active" onclick="showTab('r16',this)">Round of 16</div>
   <div class="tab" onclick="showTab('qf',this)">Quarter-Finals</div>
   <div class="tab" onclick="showTab('sf',this)">Semi-Finals</div>
-  <div class="tab" onclick="showTab('final',this)">Final & 3rd</div>
+  <div class="tab" onclick="showTab('final',this)">Final &amp; 3rd</div>
   <div class="tab" onclick="showTab('table',this)">Table</div>
   <div class="tab" onclick="showTab('path',this)">Path</div>
 </div>
 
 <div class="legend">
-  <div class="legend-item"><div class="ldot d-win"></div>Winner</div>
-  <div class="legend-item"><div class="ldot d-live"></div>Live</div>
-  <div class="legend-item"><div class="ldot d-tbd"></div>Awaiting</div>
+  <div class="legend-item"><div class="ldot d-win"></div>Confirmed through</div>
+  <div class="legend-item"><div class="ldot d-live"></div>Playing now</div>
+  <div class="legend-item"><div class="ldot d-tbd"></div>Upcoming</div>
 </div>
 
-<!-- ══════════════════════ ROUND OF 16 ══════════════════════ -->
+<!-- ══════════════ ROUND OF 16 ══════════════ -->
 <div class="view active" id="view-r16">
   <div class="stage-label">⚽ Round of 16 — 4 to 7 July 2026</div>
-  <div class="matches-grid" id="r16-grid">
+  <div class="matches-grid">
 
+    <!-- M90: Morocco vs Canada — PLAYED -->
     <div class="match-card" id="card-m90">
-      <div class="match-header"><span class="date">Sat 4 Jul · 13:00 ET</span><span class="venue">NRG Stadium, Houston</span></div>
+      <div class="match-header"><span class="mdate">Sat 4 Jul · 13:00 ET</span><span class="venue">NRG Stadium, Houston</span></div>
       <div class="match-body">
-        <div class="team" id="m90-t1"><span class="flag">🇨🇦</span><div><div class="code">CA</div><div class="tname">Canada</div></div><span class="score" id="m90-s1">-</span></div>
+        <div class="team loser" id="m90-t1"><span class="flag">🇨🇦</span><div><div class="code">CA</div><div class="tname">Canada</div></div><span class="score" id="m90-s1">0</span></div>
         <div class="vs-badge">VS</div>
-        <div class="team" id="m90-t2"><span class="flag">🇳🇱</span><div><div class="code">NL</div><div class="tname">Netherlands</div></div><span class="score" id="m90-s2">-</span></div>
+        <div class="team winner" id="m90-t2"><span class="flag">🇲🇦</span><div><div class="code">MA</div><div class="tname">Morocco</div></div><span class="score" id="m90-s2">3</span></div>
       </div>
-      <div class="match-status" id="m90-status">Match 90</div>
+      <div class="match-status status-final" id="m90-status">✅ FULL TIME · Morocco advance</div>
       <div class="advances">→ QF Boston (9 Jul)</div>
     </div>
 
+    <!-- M89: France vs Paraguay — PLAYED -->
     <div class="match-card" id="card-m89">
-      <div class="match-header"><span class="date">Sat 4 Jul · 17:00 ET</span><span class="venue">Lincoln Financial, Philadelphia</span></div>
+      <div class="match-header"><span class="mdate">Sat 4 Jul · 17:00 ET</span><span class="venue">Lincoln Financial, Philadelphia</span></div>
       <div class="match-body">
-        <div class="team" id="m89-t1"><span class="flag">🇩🇪</span><div><div class="code">DE</div><div class="tname">Germany</div></div><span class="score" id="m89-s1">-</span></div>
+        <div class="team winner" id="m89-t1"><span class="flag">🇫🇷</span><div><div class="code">FR</div><div class="tname">France</div></div><span class="score" id="m89-s1">1</span></div>
         <div class="vs-badge">VS</div>
-        <div class="team" id="m89-t2"><span class="flag">🇫🇷</span><div><div class="code">FR</div><div class="tname">France</div></div><span class="score" id="m89-s2">-</span></div>
+        <div class="team loser" id="m89-t2"><span class="flag">🇵🇾</span><div><div class="code">PY</div><div class="tname">Paraguay</div></div><span class="score" id="m89-s2">0</span></div>
       </div>
-      <div class="match-status" id="m89-status">Match 89</div>
+      <div class="match-status status-final" id="m89-status">✅ FULL TIME · France advance</div>
       <div class="advances">→ QF Boston (9 Jul)</div>
     </div>
 
+    <!-- M91: Norway vs Brazil — PLAYED -->
     <div class="match-card" id="card-m91">
-      <div class="match-header"><span class="date">Sun 5 Jul · 16:00 ET</span><span class="venue">MetLife Stadium, New York/NJ</span></div>
+      <div class="match-header"><span class="mdate">Sun 5 Jul · 16:00 ET</span><span class="venue">MetLife Stadium, New York/NJ</span></div>
       <div class="match-body">
-        <div class="team" id="m91-t1"><span class="flag">🇧🇷</span><div><div class="code">BR</div><div class="tname">Brazil</div></div><span class="score" id="m91-s1">-</span></div>
+        <div class="team loser" id="m91-t1"><span class="flag">🇧🇷</span><div><div class="code">BR</div><div class="tname">Brazil</div></div><span class="score" id="m91-s1">1</span></div>
         <div class="vs-badge">VS</div>
-        <div class="team" id="m91-t2"><span class="flag">🇨🇮</span><div><div class="code">CI</div><div class="tname">Ivory Coast</div></div><span class="score" id="m91-s2">-</span></div>
+        <div class="team winner" id="m91-t2"><span class="flag">🇳🇴</span><div><div class="code">NO</div><div class="tname">Norway</div></div><span class="score" id="m91-s2">2</span></div>
       </div>
-      <div class="match-status" id="m91-status">Match 91</div>
+      <div class="match-status status-final" id="m91-status">✅ FULL TIME · Norway advance 🔥</div>
       <div class="advances">→ QF Miami (11 Jul)</div>
     </div>
 
+    <!-- M92: Mexico vs England — FINAL -->
     <div class="match-card" id="card-m92">
-      <div class="match-header"><span class="date">Sun 5 Jul · 20:00 ET</span><span class="venue">Estadio Azteca, Mexico City</span></div>
+      <div class="match-header"><span class="mdate">Sun 5 Jul · 20:00 ET</span><span class="venue">Estadio Azteca, Mexico City</span></div>
       <div class="match-body">
-        <div class="team" id="m92-t1"><span class="flag">🇲🇽</span><div><div class="code">MX</div><div class="tname">Mexico</div></div><span class="score" id="m92-s1">-</span></div>
+        <div class="team loser" id="m92-t1">
+          <span class="flag">🇲🇽</span>
+          <div><div class="code">MX</div><div class="tname">Mexico</div></div>
+          <span class="score" id="m92-s1">2</span>
+        </div>
         <div class="vs-badge">VS</div>
-        <div class="team" id="m92-t2"><span class="flag">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span><div><div class="code">ENG</div><div class="tname">England</div></div><span class="score" id="m92-s2">-</span></div>
+        <div class="team winner" id="m92-t2">
+          <span class="flag">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span>
+          <div><div class="code">ENG</div><div class="tname">England</div><span class="pb pb-conf">✅ THROUGH</span></div>
+          <span class="score" id="m92-s2">3</span>
+        </div>
       </div>
-      <div class="match-status" id="m92-status">Match 92</div>
-      <div class="advances">→ QF Miami (11 Jul)</div>
+      <div class="match-status status-final" id="m92-status">✅ FULL TIME · England advance</div>
+      <div class="advances">→ QF Miami (11 Jul) · Bellingham ×2, Kane pen</div>
     </div>
 
+    <!-- M93: Portugal vs Spain — UPCOMING -->
     <div class="match-card" id="card-m93">
-      <div class="match-header"><span class="date">Mon 6 Jul · 15:00 ET</span><span class="venue">AT&amp;T Stadium, Dallas</span></div>
+      <div class="match-header"><span class="mdate">Mon 6 Jul · 15:00 ET</span><span class="venue">AT&amp;T Stadium, Dallas</span></div>
       <div class="match-body">
-        <div class="team" id="m93-t1"><span class="flag">🇵🇹</span><div><div class="code">PT</div><div class="tname">Portugal</div></div><span class="score" id="m93-s1">-</span></div>
+        <div class="team" id="m93-t1">
+          <span class="flag">🇵🇹</span>
+          <div><div class="code">PT</div><div class="tname">Portugal</div><span class="pb pb-conf">✅ THROUGH</span></div>
+          <span class="score" id="m93-s1">-</span>
+        </div>
         <div class="vs-badge">VS</div>
-        <div class="team" id="m93-t2"><span class="flag">🇪🇸</span><div><div class="code">ES</div><div class="tname">Spain</div></div><span class="score" id="m93-s2">-</span></div>
+        <div class="team" id="m93-t2">
+          <span class="flag">🇪🇸</span>
+          <div><div class="code">ES</div><div class="tname">Spain</div><span class="pb pb-conf">✅ THROUGH</span></div>
+          <span class="score" id="m93-s2">-</span>
+        </div>
       </div>
-      <div class="match-status" id="m93-status">Match 93</div>
+      <div class="match-status status-upcoming" id="m93-status">Match 93 · Tomorrow 15:00 ET</div>
       <div class="advances">→ QF Los Angeles (10 Jul)</div>
     </div>
 
+    <!-- M94: USA vs Belgium — UPCOMING -->
     <div class="match-card" id="card-m94">
-      <div class="match-header"><span class="date">Mon 6 Jul · 20:00 ET</span><span class="venue">Lumen Field, Seattle</span></div>
+      <div class="match-header"><span class="mdate">Mon 6 Jul · 20:00 ET</span><span class="venue">Lumen Field, Seattle</span></div>
       <div class="match-body">
-        <div class="team" id="m94-t1"><span class="flag">🇺🇸</span><div><div class="code">US</div><div class="tname">USA</div></div><span class="score" id="m94-s1">-</span></div>
+        <div class="team" id="m94-t1">
+          <span class="flag">🇺🇸</span>
+          <div><div class="code">US</div><div class="tname">USA</div><span class="pb pb-conf">✅ THROUGH</span></div>
+          <span class="score" id="m94-s1">-</span>
+        </div>
         <div class="vs-badge">VS</div>
-        <div class="team" id="m94-t2"><span class="flag">🇧🇪</span><div><div class="code">BE</div><div class="tname">Belgium</div></div><span class="score" id="m94-s2">-</span></div>
+        <div class="team" id="m94-t2">
+          <span class="flag">🇧🇪</span>
+          <div><div class="code">BE</div><div class="tname">Belgium</div><span class="pb pb-conf">✅ THROUGH</span></div>
+          <span class="score" id="m94-s2">-</span>
+        </div>
       </div>
-      <div class="match-status" id="m94-status">Match 94</div>
+      <div class="match-status status-upcoming" id="m94-status">Match 94 · Tomorrow 20:00 ET</div>
       <div class="advances">→ QF Los Angeles (10 Jul)</div>
     </div>
 
+    <!-- M95: Egypt vs Argentina — UPCOMING -->
     <div class="match-card" id="card-m95">
-      <div class="match-header"><span class="date">Tue 7 Jul · 12:00 ET</span><span class="venue">Mercedes-Benz Stadium, Atlanta</span></div>
+      <div class="match-header"><span class="mdate">Tue 7 Jul · 12:00 ET</span><span class="venue">Mercedes-Benz Stadium, Atlanta</span></div>
       <div class="match-body">
-        <div class="team" id="m95-t1"><span class="flag">🇦🇷</span><div><div class="code">AR</div><div class="tname">Argentina</div></div><span class="score" id="m95-s1">-</span></div>
+        <div class="team" id="m95-t1">
+          <span class="flag">🇪🇬</span>
+          <div><div class="code">EG</div><div class="tname">Egypt</div><span class="pb pb-conf">✅ THROUGH</span></div>
+          <span class="score" id="m95-s1">-</span>
+        </div>
         <div class="vs-badge">VS</div>
-        <div class="team" id="m95-t2"><span class="flag">🇦🇺</span><div><div class="code">AU</div><div class="tname">Australia</div></div><span class="score" id="m95-s2">-</span></div>
+        <div class="team" id="m95-t2">
+          <span class="flag">🇦🇷</span>
+          <div><div class="code">AR</div><div class="tname">Argentina</div><span class="pb pb-conf">✅ THROUGH</span></div>
+          <span class="score" id="m95-s2">-</span>
+        </div>
       </div>
-      <div class="match-status" id="m95-status">Match 95</div>
+      <div class="match-status status-upcoming" id="m95-status">Match 95 · 7 Jul 12:00 ET</div>
       <div class="advances">→ QF Kansas City (11 Jul)</div>
     </div>
 
+    <!-- M96: Switzerland vs Colombia — UPCOMING -->
     <div class="match-card" id="card-m96">
-      <div class="match-header"><span class="date">Tue 7 Jul · 16:00 ET</span><span class="venue">BC Place, Vancouver</span></div>
+      <div class="match-header"><span class="mdate">Tue 7 Jul · 16:00 ET</span><span class="venue">BC Place, Vancouver</span></div>
       <div class="match-body">
-        <div class="team" id="m96-t1"><span class="flag">🇨🇭</span><div><div class="code">CH</div><div class="tname">Switzerland</div></div><span class="score" id="m96-s1">-</span></div>
+        <div class="team" id="m96-t1">
+          <span class="flag">🇨🇭</span>
+          <div><div class="code">CH</div><div class="tname">Switzerland</div><span class="pb pb-conf">✅ THROUGH</span></div>
+          <span class="score" id="m96-s1">-</span>
+        </div>
         <div class="vs-badge">VS</div>
-        <div class="team" id="m96-t2"><span class="flag">🇨🇴</span><div><div class="code">CO</div><div class="tname">Colombia</div></div><span class="score" id="m96-s2">-</span></div>
+        <div class="team" id="m96-t2">
+          <span class="flag">🇨🇴</span>
+          <div><div class="code">CO</div><div class="tname">Colombia</div><span class="pb pb-conf">✅ THROUGH</span></div>
+          <span class="score" id="m96-s2">-</span>
+        </div>
       </div>
-      <div class="match-status" id="m96-status">Match 96</div>
+      <div class="match-status status-upcoming" id="m96-status">Match 96 · 7 Jul 16:00 ET</div>
       <div class="advances">→ QF Kansas City (11 Jul)</div>
     </div>
 
+  </div><!-- .matches-grid -->
+
+  <!-- RESULTS SO FAR -->
+  <div style="margin-top:14px;padding:10px 12px;background:#0d1a10;border:1px solid #1a3a22;border-radius:8px;font-size:10px;line-height:2;">
+    <strong style="color:var(--win-border);font-size:9px;letter-spacing:1px;display:block;margin-bottom:4px;text-transform:uppercase">✅ R16 Results So Far</strong>
+    🇲🇦 Morocco <strong>3–0</strong> 🇨🇦 Canada &nbsp;·&nbsp; Sat 4 Jul<br>
+    🇫🇷 France <strong>1–0</strong> 🇵🇾 Paraguay &nbsp;·&nbsp; Sat 4 Jul<br>
+    🇳🇴 Norway <strong>2–1</strong> 🇧🇷 Brazil &nbsp;·&nbsp; Sun 5 Jul <span style="color:var(--orange)">⚡ UPSET!</span><br>
+    🏴󠁧󠁢󠁥󠁮󠁧󠁿 England <strong>3–2</strong> 🇲🇽 Mexico &nbsp;·&nbsp; Sun 5 Jul <span style="color:#8899bb">(Bellingham ×2, Kane pen)</span>
+  </div>
+
+  <!-- R32 ELIMINATIONS -->
+  <div style="margin-top:8px;padding:10px 12px;background:#1a0a0a;border:1px solid #3a1a1a;border-radius:8px;font-size:10px;line-height:1.9;">
+    <strong style="color:var(--red);font-size:9px;letter-spacing:1px;display:block;margin-bottom:4px;text-transform:uppercase">❌ Eliminated in Round of 32</strong>
+    🇿🇦 South Africa · 🇯🇵 Japan · 🇩🇪 Germany · 🇳🇱 Netherlands · 🇨🇮 Ivory Coast · 🇸🇪 Sweden<br>
+    🇪🇨 Ecuador · 🇨🇩 DR Congo · 🇸🇳 Senegal · 🇧🇦 Bosnia &amp; H · 🇦🇹 Austria · 🇭🇷 Croatia<br>
+    🇩🇿 Algeria · 🇦🇺 Australia · 🇨🇻 Cape Verde · 🇬🇭 Ghana
   </div>
 </div>
 
-<!-- ══════════════════════ QUARTER-FINALS ══════════════════════ -->
+<!-- ══════════════ QUARTER-FINALS ══════════════ -->
 <div class="view" id="view-qf">
   <div class="stage-label">⚽ Quarter-Finals — 9 to 11 July 2026</div>
   <div class="matches-grid">
-
     <div class="match-card" id="card-m97">
-      <div class="match-header"><span class="date">Thu 9 Jul · 16:00 ET</span><span class="venue">Gillette Stadium, Boston</span></div>
+      <div class="match-header"><span class="mdate">Thu 9 Jul · 16:00 ET</span><span class="venue">Gillette Stadium, Boston</span></div>
       <div class="match-body">
-        <div class="team" id="m97-t1"><span class="flag">🏳️</span><div><div class="code" id="m97-c1">W89</div><div class="tname" id="m97-n1">Winner M89</div></div><span class="score" id="m97-s1">-</span></div>
+        <div class="team winner" id="m97-t1"><span class="flag">🇫🇷</span><div><div class="code" id="m97-c1">FR</div><div class="tname" id="m97-n1">France</div></div><span class="score" id="m97-s1">-</span></div>
         <div class="vs-badge">VS</div>
-        <div class="team" id="m97-t2"><span class="flag">🏳️</span><div><div class="code" id="m97-c2">W90</div><div class="tname" id="m97-n2">Winner M90</div></div><span class="score" id="m97-s2">-</span></div>
+        <div class="team winner" id="m97-t2"><span class="flag">🇲🇦</span><div><div class="code" id="m97-c2">MA</div><div class="tname" id="m97-n2">Morocco</div></div><span class="score" id="m97-s2">-</span></div>
       </div>
-      <div class="match-status" id="m97-status">Match 97 · QF 1</div>
+      <div class="match-status status-upcoming" id="m97-status">Match 97 · QF 1 · Both confirmed</div>
       <div class="advances">→ SF Dallas (14 Jul)</div>
     </div>
-
     <div class="match-card" id="card-m98">
-      <div class="match-header"><span class="date">Fri 10 Jul · 15:00 ET</span><span class="venue">SoFi Stadium, Los Angeles</span></div>
+      <div class="match-header"><span class="mdate">Fri 10 Jul · 15:00 ET</span><span class="venue">SoFi Stadium, Los Angeles</span></div>
       <div class="match-body">
-        <div class="team" id="m98-t1"><span class="flag">🏳️</span><div><div class="code" id="m98-c1">W93</div><div class="tname" id="m98-n1">Winner M93</div></div><span class="score" id="m98-s1">-</span></div>
+        <div class="team winner" id="m98-t1"><span class="flag">🇵🇹</span><div><div class="code" id="m98-c1">PT</div><div class="tname" id="m98-n1">Portugal</div></div><span class="score" id="m98-s1">-</span></div>
         <div class="vs-badge">VS</div>
-        <div class="team" id="m98-t2"><span class="flag">🏳️</span><div><div class="code" id="m98-c2">W94</div><div class="tname" id="m98-n2">Winner M94</div></div><span class="score" id="m98-s2">-</span></div>
+        <div class="team winner" id="m98-t2"><span class="flag">🇺🇸</span><div><div class="code" id="m98-c2">US</div><div class="tname" id="m98-n2">USA</div></div><span class="score" id="m98-s2">-</span></div>
       </div>
-      <div class="match-status" id="m98-status">Match 98 · QF 2</div>
+      <div class="match-status status-upcoming" id="m98-status">Match 98 · QF 2 · W93 vs W94</div>
       <div class="advances">→ SF Dallas (14 Jul)</div>
     </div>
-
     <div class="match-card" id="card-m99">
-      <div class="match-header"><span class="date">Sat 11 Jul · 17:00 ET</span><span class="venue">Hard Rock Stadium, Miami</span></div>
+      <div class="match-header"><span class="mdate">Sat 11 Jul · 17:00 ET</span><span class="venue">Hard Rock Stadium, Miami</span></div>
       <div class="match-body">
-        <div class="team" id="m99-t1"><span class="flag">🏳️</span><div><div class="code" id="m99-c1">W91</div><div class="tname" id="m99-n1">Winner M91</div></div><span class="score" id="m99-s1">-</span></div>
+        <div class="team winner" id="m99-t1"><span class="flag">🇳🇴</span><div><div class="code" id="m99-c1">NO</div><div class="tname" id="m99-n1">Norway</div></div><span class="score" id="m99-s1">-</span></div>
         <div class="vs-badge">VS</div>
-        <div class="team" id="m99-t2"><span class="flag">🏳️</span><div><div class="code" id="m99-c2">W92</div><div class="tname" id="m99-n2">Winner M92</div></div><span class="score" id="m99-s2">-</span></div>
+        <div class="team winner" id="m99-t2"><span class="flag">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span><div><div class="code" id="m99-c2">ENG</div><div class="tname" id="m99-n2">England</div></div><span class="score" id="m99-s2">-</span></div>
       </div>
-      <div class="match-status" id="m99-status">Match 99 · QF 3</div>
+      <div class="match-status status-upcoming" id="m99-status">Match 99 · QF 3 · Both confirmed ✅</div>
       <div class="advances">→ SF Atlanta (15 Jul)</div>
     </div>
-
     <div class="match-card" id="card-m100">
-      <div class="match-header"><span class="date">Sat 11 Jul · 21:00 ET</span><span class="venue">Arrowhead Stadium, Kansas City</span></div>
+      <div class="match-header"><span class="mdate">Sat 11 Jul · 21:00 ET</span><span class="venue">Arrowhead Stadium, Kansas City</span></div>
       <div class="match-body">
-        <div class="team" id="m100-t1"><span class="flag">🏳️</span><div><div class="code" id="m100-c1">W95</div><div class="tname" id="m100-n1">Winner M95</div></div><span class="score" id="m100-s1">-</span></div>
+        <div class="team winner" id="m100-t1"><span class="flag">🇪🇬</span><div><div class="code" id="m100-c1">EG</div><div class="tname" id="m100-n1">Egypt</div></div><span class="score" id="m100-s1">-</span></div>
         <div class="vs-badge">VS</div>
-        <div class="team" id="m100-t2"><span class="flag">🏳️</span><div><div class="code" id="m100-c2">W96</div><div class="tname" id="m100-n2">Winner M96</div></div><span class="score" id="m100-s2">-</span></div>
+        <div class="team winner" id="m100-t2"><span class="flag">🇨🇭</span><div><div class="code" id="m100-c2">CH</div><div class="tname" id="m100-n2">Switzerland</div></div><span class="score" id="m100-s2">-</span></div>
       </div>
-      <div class="match-status" id="m100-status">Match 100 · QF 4</div>
+      <div class="match-status status-upcoming" id="m100-status">Match 100 · QF 4 · W95 vs W96</div>
       <div class="advances">→ SF Atlanta (15 Jul)</div>
     </div>
-
+  </div>
+  <div style="margin-top:12px;padding:10px 12px;background:#1a1000;border:1px solid #3a2a00;border-radius:8px;font-size:10px;line-height:1.9;color:#8899bb;">
+    <strong style="color:var(--orange);font-size:9px;letter-spacing:1px;display:block;margin-bottom:4px;text-transform:uppercase">⏳ QF Slots Pending</strong>
+    <strong style="color:var(--white)">QF2 (LA, 10 Jul):</strong> PT/ES winner (6 Jul) vs US/BE winner (6 Jul)<br>
+    <strong style="color:var(--white)">QF3 Miami (11 Jul):</strong> 🇳🇴 Norway vs 🏴󠁧󠁢󠁥󠁮󠁧󠁿 England — <span style="color:var(--win-border)">✅ Both confirmed</span><br>
+    <strong style="color:var(--white)">QF4 (KC, 11 Jul):</strong> EG/AR winner (7 Jul) vs CH/CO winner (7 Jul)
   </div>
 </div>
 
-<!-- ══════════════════════ SEMI-FINALS ══════════════════════ -->
+<!-- ══════════════ SEMI-FINALS ══════════════ -->
 <div class="view" id="view-sf">
-  <div class="stage-label">⚽ Semi-Finals — 14 & 15 July 2026</div>
+  <div class="stage-label">⚽ Semi-Finals — 14 &amp; 15 July 2026</div>
   <div class="matches-grid">
-
     <div class="match-card" id="card-m101">
-      <div class="match-header"><span class="date">Tue 14 Jul · 15:00 ET</span><span class="venue">AT&amp;T Stadium, Dallas</span></div>
+      <div class="match-header"><span class="mdate">Tue 14 Jul · 15:00 ET</span><span class="venue">AT&amp;T Stadium, Dallas</span></div>
       <div class="match-body">
-        <div class="team" id="m101-t1"><span class="flag">🏳️</span><div><div class="code" id="m101-c1">W97</div><div class="tname" id="m101-n1">Winner QF1</div></div><span class="score" id="m101-s1">-</span></div>
+        <div class="team" id="m101-t1"><span class="flag">🏳️</span><div><div class="code" id="m101-c1">W97</div><div class="tname" id="m101-n1">Winner QF1 Boston</div></div><span class="score" id="m101-s1">-</span></div>
         <div class="vs-badge">VS</div>
-        <div class="team" id="m101-t2"><span class="flag">🏳️</span><div><div class="code" id="m101-c2">W98</div><div class="tname" id="m101-n2">Winner QF2</div></div><span class="score" id="m101-s2">-</span></div>
+        <div class="team" id="m101-t2"><span class="flag">🏳️</span><div><div class="code" id="m101-c2">W98</div><div class="tname" id="m101-n2">Winner QF2 LA</div></div><span class="score" id="m101-s2">-</span></div>
       </div>
-      <div class="match-status" id="m101-status">Match 101 · SF 1</div>
-      <div class="advances">→ Winner to Final · Loser to 3rd Place</div>
+      <div class="match-status status-upcoming" id="m101-status">Match 101 · SF 1</div>
+      <div class="advances">→ Winner to Final · Loser to 3rd</div>
     </div>
-
     <div class="match-card" id="card-m102">
-      <div class="match-header"><span class="date">Wed 15 Jul · 15:00 ET</span><span class="venue">Mercedes-Benz Stadium, Atlanta</span></div>
+      <div class="match-header"><span class="mdate">Wed 15 Jul · 15:00 ET</span><span class="venue">Mercedes-Benz Stadium, Atlanta</span></div>
       <div class="match-body">
-        <div class="team" id="m102-t1"><span class="flag">🏳️</span><div><div class="code" id="m102-c1">W99</div><div class="tname" id="m102-n1">Winner QF3</div></div><span class="score" id="m102-s1">-</span></div>
+        <div class="team" id="m102-t1"><span class="flag">🏳️</span><div><div class="code" id="m102-c1">W99</div><div class="tname" id="m102-n1">Winner QF3 Miami</div></div><span class="score" id="m102-s1">-</span></div>
         <div class="vs-badge">VS</div>
-        <div class="team" id="m102-t2"><span class="flag">🏳️</span><div><div class="code" id="m102-c2">W100</div><div class="tname" id="m102-n2">Winner QF4</div></div><span class="score" id="m102-s2">-</span></div>
+        <div class="team" id="m102-t2"><span class="flag">🏳️</span><div><div class="code" id="m102-c2">W100</div><div class="tname" id="m102-n2">Winner QF4 KC</div></div><span class="score" id="m102-s2">-</span></div>
       </div>
-      <div class="match-status" id="m102-status">Match 102 · SF 2</div>
-      <div class="advances">→ Winner to Final · Loser to 3rd Place</div>
+      <div class="match-status status-upcoming" id="m102-status">Match 102 · SF 2</div>
+      <div class="advances">→ Winner to Final · Loser to 3rd</div>
     </div>
-
   </div>
 </div>
 
-<!-- ══════════════════════ FINAL & 3RD ══════════════════════ -->
+<!-- ══════════════ FINAL & 3RD ══════════════ -->
 <div class="view" id="view-final">
-  <div class="stage-label">🏆 Third Place & Final — 18 & 19 July 2026</div>
+  <div class="stage-label">🏆 Third Place &amp; Final — 18 &amp; 19 July 2026</div>
   <div class="matches-grid">
-
     <div class="match-card" id="card-m103">
-      <div class="match-header"><span class="date">Sat 18 Jul · 17:00 ET</span><span class="venue">Hard Rock Stadium, Miami</span></div>
+      <div class="match-header"><span class="mdate">Sat 18 Jul · 17:00 ET</span><span class="venue">Hard Rock Stadium, Miami</span></div>
       <div class="match-body">
         <div class="team" id="m103-t1"><span class="flag">🏳️</span><div><div class="code" id="m103-c1">L101</div><div class="tname" id="m103-n1">SF1 Runner-up</div></div><span class="score" id="m103-s1">-</span></div>
         <div class="vs-badge">VS</div>
         <div class="team" id="m103-t2"><span class="flag">🏳️</span><div><div class="code" id="m103-c2">L102</div><div class="tname" id="m103-n2">SF2 Runner-up</div></div><span class="score" id="m103-s2">-</span></div>
       </div>
-      <div class="match-status" id="m103-status">Match 103 · 🥉 THIRD PLACE</div>
+      <div class="match-status" id="m103-status" style="color:#8899bb">Match 103 · 🥉 THIRD PLACE</div>
     </div>
-
     <div class="match-card" id="card-m104" style="border:2px solid var(--gold)">
       <div class="match-header" style="background:linear-gradient(135deg,#1a1500,#2a2200)">
-        <span class="date" style="font-size:11px">☀️ Sun 19 Jul · 15:00 ET</span>
+        <span class="mdate" style="font-size:11px">☀️ Sun 19 Jul · 15:00 ET</span>
         <span class="venue" style="color:var(--gold)">MetLife Stadium, New York/NJ</span>
       </div>
       <div class="match-body">
@@ -437,9 +420,7 @@ header p  { font-size: 10px; color: #8899bb; margin-top: 2px; letter-spacing: 1p
       </div>
       <div class="match-status" id="m104-status" style="color:var(--gold);font-size:11px;padding:8px">⭐ Match 104 · WORLD CUP FINAL ⭐</div>
     </div>
-
   </div>
-
   <div id="champion-card">
     <div style="font-size:36px;margin-bottom:8px">🏆</div>
     <div style="font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:6px">FIFA World Cup 2026™ Champion</div>
@@ -448,343 +429,253 @@ header p  { font-size: 10px; color: #8899bb; margin-top: 2px; letter-spacing: 1p
   </div>
 </div>
 
-<!-- ══════════════════════ TABLE VIEW ══════════════════════ -->
+<!-- ══════════════ TABLE ══════════════ -->
 <div class="view" id="view-table">
   <div class="stage-label">📋 All Fixtures — Table View</div>
-  <table class="bracket-table" id="main-table">
-    <thead><tr><th>#</th><th>Date</th><th>Team 1</th><th style="text-align:center">Score</th><th>Team 2</th><th>Venue</th><th>Stage</th></tr></thead>
-    <tbody id="table-body"></tbody>
-  </table>
+  <table class="bracket-table"><thead><tr><th>#</th><th>Date</th><th>Team 1</th><th style="text-align:center">Score</th><th>Team 2</th><th>Venue</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td style="color:var(--gold);font-weight:700">M90</td><td style="font-size:10px">Sat 4 Jul</td><td><div class="tc"><span class="f">🇨🇦</span>Canada</div></td><td class="sc">0–3</td><td><div class="tc"><span class="f">🇲🇦</span>Morocco ✓</div></td><td style="font-size:10px">Houston</td><td style="font-size:10px;color:var(--win-border)">FT</td></tr>
+    <tr><td style="color:var(--gold);font-weight:700">M89</td><td style="font-size:10px">Sat 4 Jul</td><td><div class="tc"><span class="f">🇫🇷</span>France ✓</div></td><td class="sc">1–0</td><td><div class="tc"><span class="f">🇵🇾</span>Paraguay</div></td><td style="font-size:10px">Philadelphia</td><td style="font-size:10px;color:var(--win-border)">FT</td></tr>
+    <tr><td style="color:var(--gold);font-weight:700">M91</td><td style="font-size:10px">Sun 5 Jul</td><td><div class="tc"><span class="f">🇧🇷</span>Brazil</div></td><td class="sc">1–2</td><td><div class="tc"><span class="f">🇳🇴</span>Norway ✓</div></td><td style="font-size:10px">New York/NJ</td><td style="font-size:10px;color:var(--win-border)">FT</td></tr>
+    <tr><td style="color:var(--gold);font-weight:700">M92</td><td style="font-size:10px">Sun 5 Jul</td><td><div class="tc"><span class="f">🇲🇽</span>Mexico</div></td><td class="sc">2–3</td><td><div class="tc"><span class="f">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span>England ✓</div></td><td style="font-size:10px">Mexico City</td><td style="font-size:10px;color:var(--win-border)">FT</td></tr>
+    <tr><td style="color:var(--gold);font-weight:700">M93</td><td style="font-size:10px">Mon 6 Jul</td><td><div class="tc"><span class="f">🇵🇹</span>Portugal</div></td><td class="sc">vs</td><td><div class="tc"><span class="f">🇪🇸</span>Spain</div></td><td style="font-size:10px">Dallas</td><td style="font-size:10px;color:#6b7fa0">Upcoming</td></tr>
+    <tr><td style="color:var(--gold);font-weight:700">M94</td><td style="font-size:10px">Mon 6 Jul</td><td><div class="tc"><span class="f">🇺🇸</span>USA</div></td><td class="sc">vs</td><td><div class="tc"><span class="f">🇧🇪</span>Belgium</div></td><td style="font-size:10px">Seattle</td><td style="font-size:10px;color:#6b7fa0">Upcoming</td></tr>
+    <tr><td style="color:var(--gold);font-weight:700">M95</td><td style="font-size:10px">Tue 7 Jul</td><td><div class="tc"><span class="f">🇪🇬</span>Egypt</div></td><td class="sc">vs</td><td><div class="tc"><span class="f">🇦🇷</span>Argentina</div></td><td style="font-size:10px">Atlanta</td><td style="font-size:10px;color:#6b7fa0">Upcoming</td></tr>
+    <tr><td style="color:var(--gold);font-weight:700">M96</td><td style="font-size:10px">Tue 7 Jul</td><td><div class="tc"><span class="f">🇨🇭</span>Switzerland</div></td><td class="sc">vs</td><td><div class="tc"><span class="f">🇨🇴</span>Colombia</div></td><td style="font-size:10px">Vancouver</td><td style="font-size:10px;color:#6b7fa0">Upcoming</td></tr>
+    <tr style="border-top:2px solid var(--border)"><td style="color:#8899bb;font-weight:700">M97</td><td style="font-size:10px">Thu 9 Jul</td><td><div class="tc"><span class="f">🇫🇷</span>France</div></td><td class="sc">vs</td><td><div class="tc"><span class="f">🇲🇦</span>Morocco</div></td><td style="font-size:10px">Boston</td><td style="font-size:10px;color:#6b7fa0">QF</td></tr>
+    <tr><td style="color:#8899bb;font-weight:700">M98</td><td style="font-size:10px">Fri 10 Jul</td><td><div class="tc">W(M93)</div></td><td class="sc">vs</td><td><div class="tc">W(M94)</div></td><td style="font-size:10px">Los Angeles</td><td style="font-size:10px;color:#6b7fa0">QF</td></tr>
+    <tr><td style="color:#8899bb;font-weight:700">M99</td><td style="font-size:10px">Sat 11 Jul</td><td><div class="tc"><span class="f">🇳🇴</span>Norway</div></td><td class="sc">vs</td><td><div class="tc"><span class="f">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span>England</div></td><td style="font-size:10px">Miami</td><td style="font-size:10px;color:#6b7fa0">QF</td></tr>
+    <tr><td style="color:#8899bb;font-weight:700">M100</td><td style="font-size:10px">Sat 11 Jul</td><td><div class="tc">W(M95)</div></td><td class="sc">vs</td><td><div class="tc">W(M96)</div></td><td style="font-size:10px">Kansas City</td><td style="font-size:10px;color:#6b7fa0">QF</td></tr>
+    <tr style="border-top:2px solid var(--border)"><td style="color:#4a8a6a;font-weight:700">M101</td><td style="font-size:10px">Tue 14 Jul</td><td><div class="tc">W(M97)</div></td><td class="sc">vs</td><td><div class="tc">W(M98)</div></td><td style="font-size:10px">Dallas</td><td style="font-size:10px;color:#6b7fa0">SF</td></tr>
+    <tr><td style="color:#4a8a6a;font-weight:700">M102</td><td style="font-size:10px">Wed 15 Jul</td><td><div class="tc">W(M99)</div></td><td class="sc">vs</td><td><div class="tc">W(M100)</div></td><td style="font-size:10px">Atlanta</td><td style="font-size:10px;color:#6b7fa0">SF</td></tr>
+    <tr style="border-top:2px solid var(--border)"><td style="color:#6a6a4a;font-weight:700">M103</td><td style="font-size:10px">Sat 18 Jul</td><td><div class="tc">L(M101)</div></td><td class="sc">vs</td><td><div class="tc">L(M102)</div></td><td style="font-size:10px">Miami</td><td style="font-size:10px;color:#6b7fa0">🥉 3rd</td></tr>
+    <tr style="border-top:3px solid var(--gold)"><td style="color:var(--gold);font-weight:700">M104</td><td style="font-size:10px">Sun 19 Jul</td><td><div class="tc">W(M101)</div></td><td class="sc" style="color:var(--gold)">🏆</td><td><div class="tc">W(M102)</div></td><td style="font-size:10px">New York/NJ</td><td style="font-size:10px;color:var(--gold)">FINAL</td></tr>
+  </tbody></table>
 </div>
 
-<!-- ══════════════════════ PATH VIEW ══════════════════════ -->
+<!-- ══════════════ PATH ══════════════ -->
 <div class="view" id="view-path">
-  <div class="stage-label">🗺️ Bracket Path — Road to the Final</div>
+  <div class="stage-label">🗺️ Road to the Final</div>
   <div class="path-grid">
     <div class="path-card">
-      <h3>🅰️ Top Half → SF Dallas</h3>
-      <div class="path-step"><span class="round-badge">R16</span><div class="mi"><strong>🇨🇦 CA vs 🇳🇱 NL/MA</strong><br>4 Jul · Houston (M90)</div><span class="arr">→</span></div>
-      <div class="path-step"><span class="round-badge">R16</span><div class="mi"><strong>🇩🇪 DE/PY vs 🇫🇷 FR/SE</strong><br>4 Jul · Philadelphia (M89)</div><span class="arr">→</span></div>
-      <div class="path-step"><span class="round-badge">QF</span><div class="mi"><strong>W(M89) vs W(M90)</strong><br>9 Jul · Boston (M97)</div><span class="arr">→</span></div>
-      <div class="path-step"><span class="round-badge">SF</span><div class="mi"><strong>W(M97) vs W(M98)</strong><br>14 Jul · Dallas (M101)</div><span class="arr">🏆</span></div>
+      <h3>🅰️ Top Half → SF Dallas (14 Jul)</h3>
+      <div class="path-step"><span class="rbadge">R16</span><div class="mi"><strong>🇫🇷 France vs 🇲🇦 Morocco</strong><br><span class="ps conf">✅ FR won M89 1-0 (PY) · MA won M90 3-0 (CA) · 4 Jul</span></div><span class="arr">✅</span></div>
+      <div class="path-step"><span class="rbadge">QF</span><div class="mi"><strong>🇫🇷 France vs 🇲🇦 Morocco</strong><br><span class="ps pend">9 Jul · Gillette Stadium, Boston (M97)</span></div><span class="arr">→</span></div>
+      <div class="path-step"><span class="rbadge">SF</span><div class="mi"><strong>W(M97) vs W(M98)</strong><br><span class="ps pend">14 Jul · Dallas (M101)</span></div><span class="arr">🏆</span></div>
     </div>
     <div class="path-card">
-      <h3>🅱️ Upper-Mid → SF Dallas</h3>
-      <div class="path-step"><span class="round-badge">R16</span><div class="mi"><strong>🇵🇹 PT/HR vs 🇪🇸 ES/AT</strong><br>6 Jul · Dallas (M93)</div><span class="arr">→</span></div>
-      <div class="path-step"><span class="round-badge">R16</span><div class="mi"><strong>🇺🇸 US/BA vs 🇧🇪 BE/SN</strong><br>6 Jul · Seattle (M94)</div><span class="arr">→</span></div>
-      <div class="path-step"><span class="round-badge">QF</span><div class="mi"><strong>W(M93) vs W(M94)</strong><br>10 Jul · Los Angeles (M98)</div><span class="arr">→</span></div>
-      <div class="path-step"><span class="round-badge">SF</span><div class="mi"><strong>W(M97) vs W(M98)</strong><br>14 Jul · Dallas (M101)</div><span class="arr">🏆</span></div>
+      <h3>🅱️ Upper-Mid → SF Dallas (14 Jul)</h3>
+      <div class="path-step"><span class="rbadge">R16</span><div class="mi"><strong>🇵🇹 Portugal vs 🇪🇸 Spain</strong><br><span class="ps pend">Mon 6 Jul 15:00 ET · Dallas (M93)</span></div><span class="arr">→</span></div>
+      <div class="path-step"><span class="rbadge">R16</span><div class="mi"><strong>🇺🇸 USA vs 🇧🇪 Belgium</strong><br><span class="ps pend">Mon 6 Jul 20:00 ET · Seattle (M94)</span></div><span class="arr">→</span></div>
+      <div class="path-step"><span class="rbadge">QF</span><div class="mi"><strong>W(M93) vs W(M94)</strong><br><span class="ps pend">10 Jul · SoFi Stadium, Los Angeles (M98)</span></div><span class="arr">→</span></div>
+      <div class="path-step"><span class="rbadge">SF</span><div class="mi"><strong>W(M97) vs W(M98)</strong><br><span class="ps pend">14 Jul · Dallas (M101)</span></div><span class="arr">🏆</span></div>
     </div>
     <div class="path-card">
-      <h3>🅲 Lower-Mid → SF Atlanta</h3>
-      <div class="path-step"><span class="round-badge">R16</span><div class="mi"><strong>🇧🇷 BR vs 🇨🇮 CI/NO</strong><br>5 Jul · New York/NJ (M91)</div><span class="arr">→</span></div>
-      <div class="path-step"><span class="round-badge">R16</span><div class="mi"><strong>🇲🇽 MX/EC vs 🏴󠁧󠁢󠁥󠁮󠁧󠁿 ENG/COD</strong><br>5 Jul · Mexico City (M92)</div><span class="arr">→</span></div>
-      <div class="path-step"><span class="round-badge">QF</span><div class="mi"><strong>W(M91) vs W(M92)</strong><br>11 Jul · Miami (M99)</div><span class="arr">→</span></div>
-      <div class="path-step"><span class="round-badge">SF</span><div class="mi"><strong>W(M99) vs W(M100)</strong><br>15 Jul · Atlanta (M102)</div><span class="arr">🏆</span></div>
+      <h3>🅲 Lower-Mid → SF Atlanta (15 Jul)</h3>
+      <div class="path-step"><span class="rbadge">R16</span><div class="mi"><strong>🇳🇴 Norway vs 🏴󠁧󠁢󠁥󠁮󠁧󠁿 England</strong><br><span class="ps conf">✅ NO beat BR 2-1 · ENG beat MX 3-2 · Both confirmed</span></div><span class="arr">✅</span></div>
+      <div class="path-step"><span class="rbadge">QF</span><div class="mi"><strong>🇳🇴 Norway vs 🏴󠁧󠁢󠁥󠁮󠁧󠁿 England</strong><br><span class="ps pend">11 Jul · Hard Rock Stadium, Miami (M99)</span></div><span class="arr">→</span></div>
+      <div class="path-step"><span class="rbadge">SF</span><div class="mi"><strong>W(M99) vs W(M100)</strong><br><span class="ps pend">15 Jul · Atlanta (M102)</span></div><span class="arr">🏆</span></div>
     </div>
     <div class="path-card">
-      <h3>🅳 Bottom Half → SF Atlanta</h3>
-      <div class="path-step"><span class="round-badge">R16</span><div class="mi"><strong>🇦🇷 AR/CV vs 🇦🇺 AU/EG</strong><br>7 Jul · Atlanta (M95)</div><span class="arr">→</span></div>
-      <div class="path-step"><span class="round-badge">R16</span><div class="mi"><strong>🇨🇭 CH/DZ vs 🇨🇴 CO/GH</strong><br>7 Jul · Vancouver (M96)</div><span class="arr">→</span></div>
-      <div class="path-step"><span class="round-badge">QF</span><div class="mi"><strong>W(M95) vs W(M96)</strong><br>11 Jul · Kansas City (M100)</div><span class="arr">→</span></div>
-      <div class="path-step"><span class="round-badge">SF</span><div class="mi"><strong>W(M99) vs W(M100)</strong><br>15 Jul · Atlanta (M102)</div><span class="arr">🏆</span></div>
+      <h3>🅳 Bottom Half → SF Atlanta (15 Jul)</h3>
+      <div class="path-step"><span class="rbadge">R16</span><div class="mi"><strong>🇪🇬 Egypt vs 🇦🇷 Argentina</strong><br><span class="ps pend">Tue 7 Jul 12:00 ET · Atlanta (M95)</span></div><span class="arr">→</span></div>
+      <div class="path-step"><span class="rbadge">R16</span><div class="mi"><strong>🇨🇭 Switzerland vs 🇨🇴 Colombia</strong><br><span class="ps pend">Tue 7 Jul 16:00 ET · Vancouver (M96)</span></div><span class="arr">→</span></div>
+      <div class="path-step"><span class="rbadge">QF</span><div class="mi"><strong>W(M95) vs W(M96)</strong><br><span class="ps pend">11 Jul · Arrowhead Stadium, Kansas City (M100)</span></div><span class="arr">→</span></div>
+      <div class="path-step"><span class="rbadge">SF</span><div class="mi"><strong>W(M99) vs W(M100)</strong><br><span class="ps pend">15 Jul · Atlanta (M102)</span></div><span class="arr">🏆</span></div>
     </div>
     <div class="path-card" style="border-color:var(--gold);grid-column:1/-1">
-      <h3>🏆 FINAL — 19 July 2026, New York/NJ</h3>
-      <div class="path-step"><span class="round-badge">FINAL</span><div class="mi"><strong>Winner SF1 (Dallas) vs Winner SF2 (Atlanta)</strong><br>19 Jul · MetLife Stadium (M104)</div><span class="arr">🏆</span></div>
-      <div class="path-step"><span class="round-badge" style="background:#555">3RD</span><div class="mi"><strong>Loser SF1 vs Loser SF2</strong><br>18 Jul · Hard Rock Stadium, Miami (M103)</div><span class="arr">🥉</span></div>
+      <h3>🏆 FINAL — Sunday 19 July 2026 · MetLife Stadium, New York/NJ</h3>
+      <div class="path-step"><span class="rbadge">FINAL</span><div class="mi"><strong>Winner SF Dallas vs Winner SF Atlanta</strong><br>19 Jul · MetLife Stadium (M104)</div><span class="arr">🏆</span></div>
+      <div class="path-step"><span class="rbadge" style="background:#555">3RD</span><div class="mi"><strong>Loser SF1 vs Loser SF2</strong><br>18 Jul · Hard Rock Stadium, Miami (M103)</div><span class="arr">🥉</span></div>
     </div>
   </div>
 </div>
 
 <footer style="text-align:center;padding:16px;font-size:9px;color:#3a4a6a;letter-spacing:1px;border-top:1px solid var(--border);margin-top:8px">
-  <strong style="color:#4a5a7a">FIFA-DNS82_16</strong> · FIFA World Cup 2026™<br>
-  Tap ⚙️ (top-right) to update scores after each match
+  <strong style="color:#4a5a7a">FIFA-DNS82_16</strong> · FIFA World Cup 2026™ · Updated 6 Jul 2026<br>
+  Tap ⚙️ top-right to update scores · Works on iOS &amp; Android
 </footer>
 
-<!-- ══════════════════════ ADMIN OVERLAY ══════════════════════ -->
+<!-- ══════════════ ADMIN OVERLAY ══════════════ -->
 <div id="admin-overlay">
   <div id="admin-panel">
     <div class="ap-header">
       <h2>⚙️ Score Admin</h2>
       <button class="ap-close" onclick="closeAdmin()">✕</button>
     </div>
-
-    <!-- LOCK SCREEN -->
     <div id="lock-screen">
       <h3>🔐 Enter PIN to update</h3>
       <div class="pin-dots" id="pin-dots">
-        <div class="pin-dot" id="pd0"></div>
-        <div class="pin-dot" id="pd1"></div>
-        <div class="pin-dot" id="pd2"></div>
-        <div class="pin-dot" id="pd3"></div>
+        <div class="pin-dot" id="pd0"></div><div class="pin-dot" id="pd1"></div>
+        <div class="pin-dot" id="pd2"></div><div class="pin-dot" id="pd3"></div>
       </div>
       <div class="pin-grid">
-        <button class="pin-btn" onclick="pinKey('1')">1</button>
-        <button class="pin-btn" onclick="pinKey('2')">2</button>
-        <button class="pin-btn" onclick="pinKey('3')">3</button>
-        <button class="pin-btn" onclick="pinKey('4')">4</button>
-        <button class="pin-btn" onclick="pinKey('5')">5</button>
-        <button class="pin-btn" onclick="pinKey('6')">6</button>
-        <button class="pin-btn" onclick="pinKey('7')">7</button>
-        <button class="pin-btn" onclick="pinKey('8')">8</button>
-        <button class="pin-btn" onclick="pinKey('9')">9</button>
+        <button class="pin-btn" onclick="pinKey('1')">1</button><button class="pin-btn" onclick="pinKey('2')">2</button><button class="pin-btn" onclick="pinKey('3')">3</button>
+        <button class="pin-btn" onclick="pinKey('4')">4</button><button class="pin-btn" onclick="pinKey('5')">5</button><button class="pin-btn" onclick="pinKey('6')">6</button>
+        <button class="pin-btn" onclick="pinKey('7')">7</button><button class="pin-btn" onclick="pinKey('8')">8</button><button class="pin-btn" onclick="pinKey('9')">9</button>
         <button class="pin-btn" onclick="pinKey('clr')" style="color:#e74c3c">⌫</button>
         <button class="pin-btn" onclick="pinKey('0')">0</button>
         <button class="pin-btn" onclick="pinKey('ok')" style="background:var(--gold);color:var(--dark)">OK</button>
       </div>
-      <div class="pin-hint">Hint: year of first World Cup 🏆</div>
+      <div class="pin-hint">Hint: year of the first World Cup 🏆</div>
     </div>
-
-    <!-- MATCH EDITOR (hidden until PIN correct) -->
-    <div id="admin-matches" style="display:none">
-      <div class="ap-section">Round of 16</div>
-      <!-- rows injected by JS -->
-    </div>
+    <div id="admin-matches" style="display:none"></div>
     <div class="ap-footer" id="admin-footer" style="display:none">
-      <button class="btn-reset" onclick="resetAll()">Reset All</button>
-      <button class="btn-save" onclick="saveAll()">💾 Save &amp; Update Bracket</button>
+      <button class="btn-reset" onclick="resetAll()">Reset</button>
+      <button class="btn-save" onclick="saveAll()">💾 Save &amp; Update</button>
     </div>
   </div>
 </div>
-
 <div class="save-toast" id="toast">✅ Bracket updated!</div>
 
-<!-- ══════════════════════ SCRIPT ══════════════════════ -->
 <script>
-// ── PIN: 1930 (first World Cup) ──────────────────────────────
-const ADMIN_PIN = '1930';
-let pinBuffer = '';
-
-function pinKey(k) {
-  if (k === 'clr') { pinBuffer = pinBuffer.slice(0,-1); }
-  else if (k === 'ok') { checkPin(); return; }
-  else if (pinBuffer.length < 4) { pinBuffer += k; }
+const ADMIN_PIN='1930';
+let pinBuffer='';
+function pinKey(k){
+  if(k==='clr'){pinBuffer=pinBuffer.slice(0,-1);}
+  else if(k==='ok'){checkPin();return;}
+  else if(pinBuffer.length<4){pinBuffer+=k;}
   updateDots(false);
-  if (pinBuffer.length === 4) checkPin();
+  if(pinBuffer.length===4)checkPin();
 }
-function updateDots(err) {
-  for (let i=0;i<4;i++) {
-    const d = document.getElementById('pd'+i);
-    d.classList.toggle('filled', i < pinBuffer.length && !err);
-    d.classList.toggle('error', err);
-  }
+function updateDots(err){
+  for(let i=0;i<4;i++){const d=document.getElementById('pd'+i);d.classList.toggle('filled',i<pinBuffer.length&&!err);d.classList.toggle('error',err);}
 }
-function checkPin() {
-  if (pinBuffer === ADMIN_PIN) {
-    document.getElementById('lock-screen').style.display = 'none';
-    document.getElementById('admin-matches').style.display = 'block';
-    document.getElementById('admin-footer').style.display = 'flex';
-  } else {
-    updateDots(true);
-    setTimeout(() => { pinBuffer=''; updateDots(false); }, 700);
-  }
+function checkPin(){
+  if(pinBuffer===ADMIN_PIN){document.getElementById('lock-screen').style.display='none';document.getElementById('admin-matches').style.display='block';document.getElementById('admin-footer').style.display='flex';}
+  else{updateDots(true);setTimeout(()=>{pinBuffer='';updateDots(false);},700);}
 }
 
-// ── DATA ─────────────────────────────────────────────────────
-// team: {flag, code, name}
-// Bracket propagation map: which match slot is fed by which match winner/loser
-const BRACKET = {
-  m89:  { t1:{flag:'🇩🇪',code:'DE',name:'Germany'},   t2:{flag:'🇫🇷',code:'FR',name:'France'},      date:'Sat 4 Jul', venue:'Philadelphia' },
-  m90:  { t1:{flag:'🇨🇦',code:'CA',name:'Canada'},     t2:{flag:'🇳🇱',code:'NL',name:'Netherlands'}, date:'Sat 4 Jul', venue:'Houston' },
-  m91:  { t1:{flag:'🇧🇷',code:'BR',name:'Brazil'},     t2:{flag:'🇨🇮',code:'CI',name:'Ivory Coast'}, date:'Sun 5 Jul', venue:'New York/NJ' },
-  m92:  { t1:{flag:'🇲🇽',code:'MX',name:'Mexico'},     t2:{flag:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',code:'ENG',name:'England'},   date:'Sun 5 Jul', venue:'Mexico City' },
-  m93:  { t1:{flag:'🇵🇹',code:'PT',name:'Portugal'},   t2:{flag:'🇪🇸',code:'ES',name:'Spain'},        date:'Mon 6 Jul', venue:'Dallas' },
-  m94:  { t1:{flag:'🇺🇸',code:'US',name:'USA'},         t2:{flag:'🇧🇪',code:'BE',name:'Belgium'},      date:'Mon 6 Jul', venue:'Seattle' },
-  m95:  { t1:{flag:'🇦🇷',code:'AR',name:'Argentina'},  t2:{flag:'🇦🇺',code:'AU',name:'Australia'},    date:'Tue 7 Jul', venue:'Atlanta' },
-  m96:  { t1:{flag:'🇨🇭',code:'CH',name:'Switzerland'},t2:{flag:'🇨🇴',code:'CO',name:'Colombia'},     date:'Tue 7 Jul', venue:'Vancouver' },
-  m97:  { src1:'m89', src2:'m90', date:'Thu 9 Jul',  venue:'Boston',       stage:'QF', label:'QF 1' },
-  m98:  { src1:'m93', src2:'m94', date:'Fri 10 Jul', venue:'Los Angeles',  stage:'QF', label:'QF 2' },
-  m99:  { src1:'m91', src2:'m92', date:'Sat 11 Jul', venue:'Miami',        stage:'QF', label:'QF 3' },
-  m100: { src1:'m95', src2:'m96', date:'Sat 11 Jul', venue:'Kansas City',  stage:'QF', label:'QF 4' },
-  m101: { src1:'m97', src2:'m98', date:'Tue 14 Jul', venue:'Dallas',       stage:'SF', label:'SF 1' },
-  m102: { src1:'m99', src2:'m100',date:'Wed 15 Jul', venue:'Atlanta',      stage:'SF', label:'SF 2' },
-  m103: { src1:'m101',src2:'m102',loser:true, date:'Sat 18 Jul', venue:'Miami', stage:'3RD', label:'3rd Place' },
-  m104: { src1:'m101',src2:'m102',date:'Sun 19 Jul', venue:'New York/NJ',  stage:'FINAL', label:'FINAL' },
+// All 16 R16 teams are now confirmed
+const TEAMS={
+  MA:{flag:'🇲🇦',code:'MA',name:'Morocco'},
+  FR:{flag:'🇫🇷',code:'FR',name:'France'},
+  NO:{flag:'🇳🇴',code:'NO',name:'Norway'},
+  MX:{flag:'🇲🇽',code:'MX',name:'Mexico'},
+  ENG:{flag:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',code:'ENG',name:'England'},
+  PT:{flag:'🇵🇹',code:'PT',name:'Portugal'},
+  ES:{flag:'🇪🇸',code:'ES',name:'Spain'},
+  US:{flag:'🇺🇸',code:'US',name:'USA'},
+  BE:{flag:'🇧🇪',code:'BE',name:'Belgium'},
+  EG:{flag:'🇪🇬',code:'EG',name:'Egypt'},
+  AR:{flag:'🇦🇷',code:'AR',name:'Argentina'},
+  CH:{flag:'🇨🇭',code:'CH',name:'Switzerland'},
+  CO:{flag:'🇨🇴',code:'CO',name:'Colombia'},
 };
 
-// State: score1, score2, winner (1|2|null), status ('upcoming'|'live'|'final')
-let STATE = {};
+// Fixed R16 results baked in; QF/SF/Final editable via admin
+const BRACKET={
+  m89:{t1:TEAMS.FR,t2:{flag:'🇵🇾',code:'PY',name:'Paraguay'},date:'Sat 4 Jul',venue:'Philadelphia',fixed:true,fixedWinner:1,fixedS1:1,fixedS2:0},
+  m90:{t1:{flag:'🇨🇦',code:'CA',name:'Canada'},t2:TEAMS.MA,date:'Sat 4 Jul',venue:'Houston',fixed:true,fixedWinner:2,fixedS1:0,fixedS2:3},
+  m91:{t1:{flag:'🇧🇷',code:'BR',name:'Brazil'},t2:TEAMS.NO,date:'Sun 5 Jul',venue:'New York/NJ',fixed:true,fixedWinner:2,fixedS1:1,fixedS2:2},
+  m92:{t1:TEAMS.MX,t2:TEAMS.ENG,date:'Sun 5 Jul',venue:'Mexico City',fixed:true,fixedWinner:2,fixedS1:2,fixedS2:3},
+  m93:{t1:TEAMS.PT,t2:TEAMS.ES,date:'Mon 6 Jul',venue:'Dallas'},
+  m94:{t1:TEAMS.US,t2:TEAMS.BE,date:'Mon 6 Jul',venue:'Seattle'},
+  m95:{t1:TEAMS.EG,t2:TEAMS.AR,date:'Tue 7 Jul',venue:'Atlanta'},
+  m96:{t1:TEAMS.CH,t2:TEAMS.CO,date:'Tue 7 Jul',venue:'Vancouver'},
+  m97:{src1:'m89',src2:'m90',date:'Thu 9 Jul',venue:'Boston',label:'QF 1'},
+  m98:{src1:'m93',src2:'m94',date:'Fri 10 Jul',venue:'Los Angeles',label:'QF 2'},
+  m99:{src1:'m91',src2:'m92',date:'Sat 11 Jul',venue:'Miami',label:'QF 3'},
+  m100:{src1:'m95',src2:'m96',date:'Sat 11 Jul',venue:'Kansas City',label:'QF 4'},
+  m101:{src1:'m97',src2:'m98',date:'Tue 14 Jul',venue:'Dallas',label:'SF 1'},
+  m102:{src1:'m99',src2:'m100',date:'Wed 15 Jul',venue:'Atlanta',label:'SF 2'},
+  m103:{src1:'m101',src2:'m102',loser:true,date:'Sat 18 Jul',venue:'Miami',label:'3rd Place'},
+  m104:{src1:'m101',src2:'m102',date:'Sun 19 Jul',venue:'New York/NJ',label:'FINAL'},
+};
 
-function defaultState() {
-  const s = {};
-  Object.keys(BRACKET).forEach(id => {
-    s[id] = { score1: null, score2: null, winner: null, status: 'upcoming' };
+let STATE={};
+function defaultState(){
+  const s={};
+  Object.keys(BRACKET).forEach(id=>{
+    const b=BRACKET[id];
+    if(b.fixed){s[id]={score1:b.fixedS1,score2:b.fixedS2,winner:b.fixedWinner,status:'final'};}
+    else{s[id]={score1:null,score2:null,winner:null,status:'upcoming'};}
   });
   return s;
 }
+function loadState(){
+  try{
+    const saved=localStorage.getItem('fifa_dns82_16v2');
+    if(saved){
+      const parsed=JSON.parse(saved);
+      STATE=defaultState();
+      // overlay saved state but preserve fixed results
+      Object.keys(parsed).forEach(id=>{if(STATE[id]&&!BRACKET[id]?.fixed)STATE[id]=parsed[id];});
+    } else {STATE=defaultState();}
+  } catch(e){STATE=defaultState();}
+}
+function saveState(){try{const toSave={};Object.keys(STATE).forEach(id=>{if(!BRACKET[id]?.fixed)toSave[id]=STATE[id];});localStorage.setItem('fifa_dns82_16v2',JSON.stringify(toSave));}catch(e){}}
 
-function loadState() {
-  try {
-    const saved = localStorage.getItem('fifa_dns82_16');
-    STATE = saved ? JSON.parse(saved) : defaultState();
-  } catch(e) { STATE = defaultState(); }
+function getWinner(id){const st=STATE[id];if(!st||!st.winner)return null;return st.winner===1?getTeam1(id):getTeam2(id);}
+function getLoser(id){const st=STATE[id];if(!st||!st.winner)return null;return st.winner===1?getTeam2(id):getTeam1(id);}
+function getTeam1(id){
+  const b=BRACKET[id];if(b.t1)return b.t1;
+  if(b.loser)return getLoser(b.src1)||{flag:'🏳️',code:'L'+b.src1.toUpperCase(),name:'SF1 Runner-up'};
+  return getWinner(b.src1)||{flag:'🏳️',code:'W'+b.src1.toUpperCase(),name:'Winner '+b.src1.toUpperCase()};
 }
-
-function saveState() {
-  try { localStorage.setItem('fifa_dns82_16', JSON.stringify(STATE)); } catch(e) {}
-}
-
-// ── PROPAGATION ──────────────────────────────────────────────
-// Returns the winning team object from a match, or null if not yet decided
-function getWinner(matchId) {
-  const st = STATE[matchId];
-  if (!st || !st.winner) return null;
-  const b = BRACKET[matchId];
-  const team = st.winner === 1 ? getTeam1(matchId) : getTeam2(matchId);
-  return team;
-}
-function getLoser(matchId) {
-  const st = STATE[matchId];
-  if (!st || !st.winner) return null;
-  const team = st.winner === 1 ? getTeam2(matchId) : getTeam1(matchId);
-  return team;
-}
-function getTeam1(matchId) {
-  const b = BRACKET[matchId];
-  if (b.t1) return b.t1;
-  // propagated match — get winner of src1
-  if (b.loser && matchId === 'm103') {
-    return getLoser(b.src1) || {flag:'🏳️', code:'L'+b.src1.toUpperCase(), name:'SF1 Runner-up'};
-  }
-  return getWinner(b.src1) || {flag:'🏳️', code:'W'+b.src1.toUpperCase(), name:'Winner '+b.src1.toUpperCase()};
-}
-function getTeam2(matchId) {
-  const b = BRACKET[matchId];
-  if (b.t2) return b.t2;
-  if (b.loser && matchId === 'm103') {
-    return getLoser(b.src2) || {flag:'🏳️', code:'L'+b.src2.toUpperCase(), name:'SF2 Runner-up'};
-  }
-  return getWinner(b.src2) || {flag:'🏳️', code:'W'+b.src2.toUpperCase(), name:'Winner '+b.src2.toUpperCase()};
+function getTeam2(id){
+  const b=BRACKET[id];if(b.t2)return b.t2;
+  if(b.loser)return getLoser(b.src2)||{flag:'🏳️',code:'L'+b.src2.toUpperCase(),name:'SF2 Runner-up'};
+  return getWinner(b.src2)||{flag:'🏳️',code:'W'+b.src2.toUpperCase(),name:'Winner '+b.src2.toUpperCase()};
 }
 
-// ── RENDER BRACKET ───────────────────────────────────────────
-function renderAll() {
-  Object.keys(BRACKET).forEach(id => renderMatch(id));
-  renderTable();
+function renderAll(){
+  // Only update QF/SF/Final cards dynamically (R16 cards are baked into HTML)
+  ['m97','m98','m99','m100','m101','m102','m103','m104'].forEach(id=>renderMatch(id));
   renderChampion();
 }
-
-function renderMatch(id) {
-  const st = STATE[id];
-  const t1 = getTeam1(id);
-  const t2 = getTeam2(id);
-
-  // team 1 cell
-  const el1 = document.getElementById(id+'-t1');
-  const el2 = document.getElementById(id+'-t2');
-  if (el1) {
-    el1.querySelector('.flag').textContent = t1.flag;
-    const codeEl = el1.querySelector('.code');
-    if (codeEl) codeEl.textContent = t1.code;
-    // for QF/SF/Final cards that have separate code/name ids:
-    const c1 = document.getElementById(id+'-c1');
-    const n1 = document.getElementById(id+'-n1');
-    if (c1) c1.textContent = t1.code;
-    if (n1) n1.textContent = t1.name;
-
+function renderMatch(id){
+  const st=STATE[id],t1=getTeam1(id),t2=getTeam2(id);
+  const el1=document.getElementById(id+'-t1'),el2=document.getElementById(id+'-t2');
+  if(el1){
+    const fl=el1.querySelector('.flag');if(fl)fl.textContent=t1.flag;
+    const c1=document.getElementById(id+'-c1'),n1=document.getElementById(id+'-n1');
+    if(c1)c1.textContent=t1.code;if(n1)n1.textContent=t1.name;
     el1.classList.remove('winner','loser');
-    if (st.winner === 1) el1.classList.add('winner');
-    else if (st.winner === 2) el1.classList.add('loser');
+    if(st.winner===1)el1.classList.add('winner');else if(st.winner===2)el1.classList.add('loser');
   }
-  if (el2) {
-    el2.querySelector('.flag').textContent = t2.flag;
-    const codeEl = el2.querySelector('.code');
-    if (codeEl) codeEl.textContent = t2.code;
-    const c2 = document.getElementById(id+'-c2');
-    const n2 = document.getElementById(id+'-n2');
-    if (c2) c2.textContent = t2.code;
-    if (n2) n2.textContent = t2.name;
-
+  if(el2){
+    const fl=el2.querySelector('.flag');if(fl)fl.textContent=t2.flag;
+    const c2=document.getElementById(id+'-c2'),n2=document.getElementById(id+'-n2');
+    if(c2)c2.textContent=t2.code;if(n2)n2.textContent=t2.name;
     el2.classList.remove('winner','loser');
-    if (st.winner === 2) el2.classList.add('winner');
-    else if (st.winner === 1) el2.classList.add('loser');
+    if(st.winner===2)el2.classList.add('winner');else if(st.winner===1)el2.classList.add('loser');
   }
-
-  // scores
-  const s1 = document.getElementById(id+'-s1');
-  const s2 = document.getElementById(id+'-s2');
-  if (s1) s1.textContent = st.score1 !== null ? st.score1 : '-';
-  if (s2) s2.textContent = st.score2 !== null ? st.score2 : '-';
-
-  // status
-  const stEl = document.getElementById(id+'-status');
-  if (stEl && !stEl.getAttribute('data-static')) {
-    if (st.status === 'live')     { stEl.className='match-status status-live'; stEl.textContent='🔴 LIVE'; }
-    else if (st.status === 'final'){ stEl.className='match-status status-final'; stEl.textContent='✅ FULL TIME'; }
-    else                           { stEl.className='match-status status-upcoming'; }
+  const s1=document.getElementById(id+'-s1'),s2=document.getElementById(id+'-s2');
+  if(s1)s1.textContent=st.score1!==null?st.score1:'-';
+  if(s2)s2.textContent=st.score2!==null?st.score2:'-';
+  const stEl=document.getElementById(id+'-status');
+  if(stEl&&!stEl.getAttribute('data-static')){
+    if(st.status==='live'){stEl.className='match-status status-live';stEl.textContent='🔴 LIVE';}
+    else if(st.status==='final'){stEl.className='match-status status-final';stEl.textContent='✅ FULL TIME';}
+    else{stEl.className='match-status status-upcoming';}
   }
 }
-
-function renderTable() {
-  const rows = [
-    {id:'m89', stage:'R16'}, {id:'m90', stage:'R16'}, {id:'m91', stage:'R16'}, {id:'m92', stage:'R16'},
-    {id:'m93', stage:'R16'}, {id:'m94', stage:'R16'}, {id:'m95', stage:'R16'}, {id:'m96', stage:'R16'},
-    {id:'m97', stage:'QF'},  {id:'m98', stage:'QF'},  {id:'m99', stage:'QF'},  {id:'m100',stage:'QF'},
-    {id:'m101',stage:'SF'},  {id:'m102',stage:'SF'},
-    {id:'m103',stage:'🥉 3rd'},{id:'m104',stage:'🏆 FINAL'},
-  ];
-  const tbody = document.getElementById('table-body');
-  if (!tbody) return;
-  tbody.innerHTML = rows.map(({id, stage}) => {
-    const b = BRACKET[id];
-    const st = STATE[id];
-    const t1 = getTeam1(id), t2 = getTeam2(id);
-    const sc = st.score1 !== null ? `${st.score1} – ${st.score2}` : 'vs';
-    const win = st.winner;
-    return `<tr${win===1?' class="winner-row"':''}>
-      <td style="color:var(--gold);font-weight:700">${id.toUpperCase()}</td>
-      <td style="font-size:10px;white-space:nowrap">${b.date||''}</td>
-      <td><div class="tc"><span class="f">${t1.flag}</span>${t1.code}${win===1?' ✓':''}</div></td>
-      <td class="sc">${sc}</td>
-      <td><div class="tc"><span class="f">${t2.flag}</span>${t2.code}${win===2?' ✓':''}</div></td>
-      <td style="font-size:10px">${b.venue||''}</td>
-      <td style="font-size:10px">${stage}</td>
-    </tr>`;
-  }).join('');
+function renderChampion(){
+  const w=getWinner('m104'),el=document.getElementById('champion-name');
+  if(!el)return;
+  if(w){el.textContent=`${w.flag} ${w.name}`;el.style.color='var(--gold)';el.style.fontSize='22px';}
+  else{el.textContent='TBD';el.style.color='#4a5a7a';el.style.fontSize='28px';}
 }
 
-function renderChampion() {
-  const w = getWinner('m104');
-  const el = document.getElementById('champion-name');
-  if (!el) return;
-  if (w) { el.textContent = `${w.flag} ${w.name}`; el.style.color = 'var(--gold)'; el.style.fontSize = '22px'; }
-  else   { el.textContent = 'TBD'; el.style.color = '#4a5a7a'; el.style.fontSize = '28px'; }
+// ADMIN
+const EDITABLE=['m93','m94','m95','m96','m97','m98','m99','m100','m101','m102','m103','m104'];
+const SECTIONS=[
+  {label:'Round of 16 — Remaining',ids:['m93','m94','m95','m96']},
+  {label:'Quarter-Finals',ids:['m97','m98','m99','m100']},
+  {label:'Semi-Finals',ids:['m101','m102']},
+  {label:'3rd Place & Final',ids:['m103','m104']},
+];
+function buildAdminRows(){
+  const c=document.getElementById('admin-matches');
+  c.innerHTML='<div style="padding:8px 0 4px;font-size:9px;color:#4a5a7a;">R16 results for M89/M90/M91 are fixed. Edit remaining matches below.</div>'+
+  SECTIONS.map(sec=>`<div class="ap-section">${sec.label}</div>${sec.ids.map(id=>buildAdminRow(id)).join('')}`).join('');
 }
-
-// ── ADMIN PANEL BUILD ────────────────────────────────────────
-const R16_ORDER = ['m89','m90','m91','m92','m93','m94','m95','m96'];
-const QF_ORDER  = ['m97','m98','m99','m100'];
-const SF_ORDER  = ['m101','m102'];
-const LATER     = ['m103','m104'];
-
-let adminDraft = {}; // staging area before save
-
-function buildAdminRows() {
-  const container = document.getElementById('admin-matches');
-  const sections = [
-    { label:'Round of 16', ids: R16_ORDER },
-    { label:'Quarter-Finals', ids: QF_ORDER },
-    { label:'Semi-Finals', ids: SF_ORDER },
-    { label:'3rd Place & Final', ids: LATER },
-  ];
-  container.innerHTML = sections.map(sec => `
-    <div class="ap-section">${sec.label}</div>
-    ${sec.ids.map(id => buildAdminRow(id)).join('')}
-  `).join('');
-}
-
-function buildAdminRow(id) {
-  const st = STATE[id];
-  const t1 = getTeam1(id), t2 = getTeam2(id);
-  const b  = BRACKET[id];
-  const label = b.label || id.toUpperCase();
-  const s1 = st.score1 !== null ? st.score1 : '';
-  const s2 = st.score2 !== null ? st.score2 : '';
-  const w  = st.winner;
-  return `
-  <div class="ap-row" id="apr-${id}">
-    <div class="ap-row-title">${id.toUpperCase()} · ${label} · ${b.date||''} · ${b.venue||''}</div>
+function buildAdminRow(id){
+  const st=STATE[id],t1=getTeam1(id),t2=getTeam2(id),b=BRACKET[id];
+  const s1=st.score1!==null?st.score1:'',s2=st.score2!==null?st.score2:'',w=st.winner;
+  return `<div class="ap-row" id="apr-${id}">
+    <div class="ap-row-title">${id.toUpperCase()} · ${b.label||''} · ${b.date||''} · ${b.venue||''}</div>
     <div class="ap-teams">
       <button class="ap-team-btn${w===1?' selected':''}" onclick="pickWinner('${id}',1)" id="apw1-${id}">${t1.flag} ${t1.code}</button>
       <span class="ap-vs">VS</span>
@@ -797,101 +688,54 @@ function buildAdminRow(id) {
       <input class="score-input" type="number" min="0" max="20" id="aps2-${id}" value="${s2}" placeholder="0">
     </div>
     <div class="ap-status-row">
-      <button class="status-btn${st.status==='upcoming'?' sel-upcoming':''}" onclick="setStatus('${id}','upcoming')">⏳ Upcoming</button>
-      <button class="status-btn${st.status==='live'?' sel-live':''}"     onclick="setStatus('${id}','live')">🔴 Live</button>
-      <button class="status-btn${st.status==='final'?' sel-final':''}"   onclick="setStatus('${id}','final')">✅ Final</button>
+      <button class="status-btn${st.status==='upcoming'?' sel-upcoming':''}" onclick="setStatus('${id}','upcoming')">⏳ Soon</button>
+      <button class="status-btn${st.status==='live'?' sel-live':''}" onclick="setStatus('${id}','live')">🔴 Live</button>
+      <button class="status-btn${st.status==='final'?' sel-final':''}" onclick="setStatus('${id}','final')">✅ Final</button>
     </div>
   </div>`;
 }
-
-function pickWinner(id, side) {
-  STATE[id].winner = (STATE[id].winner === side) ? null : side;
-  // auto-set status to final if winner picked
-  if (STATE[id].winner) STATE[id].status = 'final';
-  // refresh just this row
-  refreshAdminRow(id);
+function pickWinner(id,side){STATE[id].winner=(STATE[id].winner===side)?null:side;if(STATE[id].winner)STATE[id].status='final';refreshAdminRow(id);}
+function setStatus(id,status){STATE[id].status=status;refreshAdminRow(id);}
+function refreshAdminRow(id){
+  const el=document.getElementById('apr-'+id);if(!el)return;
+  const t1=getTeam1(id),t2=getTeam2(id),st=STATE[id],w=st.winner;
+  const b1=document.getElementById('apw1-'+id),b2=document.getElementById('apw2-'+id);
+  if(b1){b1.textContent=`${t1.flag} ${t1.code}`;b1.className='ap-team-btn'+(w===1?' selected':'');}
+  if(b2){b2.textContent=`${t2.flag} ${t2.code}`;b2.className='ap-team-btn'+(w===2?' selected':'');}
+  const btns=el.querySelectorAll('.status-btn');
+  ['upcoming','live','final'].forEach((s,i)=>{if(btns[i])btns[i].className='status-btn'+(st.status===s?' sel-'+s:'');});
 }
-
-function setStatus(id, status) {
-  STATE[id].status = status;
-  refreshAdminRow(id);
-}
-
-function refreshAdminRow(id) {
-  const el = document.getElementById('apr-'+id);
-  if (!el) return;
-  const t1 = getTeam1(id), t2 = getTeam2(id);
-  const st = STATE[id];
-  const w  = st.winner;
-  // update winner buttons
-  const b1 = document.getElementById('apw1-'+id);
-  const b2 = document.getElementById('apw2-'+id);
-  if (b1) { b1.textContent = `${t1.flag} ${t1.code}`; b1.className = 'ap-team-btn'+(w===1?' selected':''); }
-  if (b2) { b2.textContent = `${t2.flag} ${t2.code}`; b2.className = 'ap-team-btn'+(w===2?' selected':''); }
-  // update status buttons
-  const btns = el.querySelectorAll('.status-btn');
-  const statuses = ['upcoming','live','final'];
-  btns.forEach((btn,i) => {
-    btn.className = 'status-btn'+(st.status===statuses[i]?' sel-'+statuses[i]:'');
+function saveAll(){
+  EDITABLE.forEach(id=>{
+    const s1=document.getElementById('aps1-'+id),s2=document.getElementById('aps2-'+id);
+    STATE[id].score1=s1&&s1.value!==''?parseInt(s1.value):null;
+    STATE[id].score2=s2&&s2.value!==''?parseInt(s2.value):null;
   });
+  saveState();renderAll();closeAdmin();
+  const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);
 }
-
-function saveAll() {
-  // collect scores from inputs
-  [...R16_ORDER,...QF_ORDER,...SF_ORDER,...LATER].forEach(id => {
-    const s1 = document.getElementById('aps1-'+id);
-    const s2 = document.getElementById('aps2-'+id);
-    if (s1 && s1.value !== '') STATE[id].score1 = parseInt(s1.value);
-    else STATE[id].score1 = null;
-    if (s2 && s2.value !== '') STATE[id].score2 = parseInt(s2.value);
-    else STATE[id].score2 = null;
-  });
-  saveState();
-  renderAll();
-  closeAdmin();
-  const toast = document.getElementById('toast');
-  toast.classList.add('show');
-  setTimeout(() => toast.classList.remove('show'), 2500);
+function resetAll(){
+  if(!confirm('Reset all editable results?'))return;
+  STATE=defaultState();saveState();buildAdminRows();renderAll();
 }
-
-function resetAll() {
-  if (!confirm('Reset all scores and results?')) return;
-  STATE = defaultState();
-  saveState();
-  buildAdminRows();
-  renderAll();
-}
-
-// ── ADMIN OPEN/CLOSE ─────────────────────────────────────────
-function openAdmin() {
-  pinBuffer = '';
-  updateDots(false);
-  document.getElementById('lock-screen').style.display = 'block';
-  document.getElementById('admin-matches').style.display = 'none';
-  document.getElementById('admin-footer').style.display = 'none';
+function openAdmin(){
+  pinBuffer='';updateDots(false);
+  document.getElementById('lock-screen').style.display='block';
+  document.getElementById('admin-matches').style.display='none';
+  document.getElementById('admin-footer').style.display='none';
   buildAdminRows();
   document.getElementById('admin-overlay').classList.add('open');
-  document.body.style.overflow = 'hidden';
+  document.body.style.overflow='hidden';
 }
-function closeAdmin() {
-  document.getElementById('admin-overlay').classList.remove('open');
-  document.body.style.overflow = '';
-}
-document.getElementById('admin-overlay').addEventListener('click', function(e){
-  if (e.target === this) closeAdmin();
-});
-
-// ── TABS ─────────────────────────────────────────────────────
-function showTab(name, el) {
-  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+function closeAdmin(){document.getElementById('admin-overlay').classList.remove('open');document.body.style.overflow='';}
+document.getElementById('admin-overlay').addEventListener('click',function(e){if(e.target===this)closeAdmin();});
+function showTab(name,el){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
   document.getElementById('view-'+name).classList.add('active');
-  if (el) el.classList.add('active');
+  if(el)el.classList.add('active');
 }
-
-// ── INIT ─────────────────────────────────────────────────────
-loadState();
-renderAll();
+loadState();renderAll();
 </script>
 </body>
 </html>
